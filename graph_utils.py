@@ -63,7 +63,8 @@ def matrix_to_edge_index(adjacency_matrix, threshold=None):
     edge_index, edge_weight = dense_to_sparse(adjacency_matrix)
     
     # Remove self-loops (optional - depends on application)
-    edge_index, edge_weight = remove_self_loops(edge_index, edge_weight)
+    # COMMENTED OUT: We need self-loops to keep isolated nodes in the graph structure!
+    # edge_index, edge_weight = remove_self_loops(edge_index, edge_weight)
     
     return edge_index, edge_weight
 

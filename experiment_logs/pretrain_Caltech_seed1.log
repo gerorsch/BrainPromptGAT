@@ -1,0 +1,474 @@
+Running experiment mode: pretrain
+Hyperparameters: Heads=2, Dim=32, Layers=2, LR=0.001
+[Data] Site: Caltech | Data: /home/gerorsch/Documents/gerorsch/bcc/vc/BrainPrompt/data/correlation/Caltech/Caltech_15_site_X_matrix.npy
+X_train(29, 25, 116, 116)
+X_test(8, 25, 116, 116)
+Y_train(29,)
+Y_test(8,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [1.0909, 0.9231]
+
+[EXPERIMENT CONTEXT] Site: Caltech | Fold: 1
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 1:
+  Train: Class 0=11 (45.8%), Class 1=13 (54.2%)
+  Test: Class 0=5 (62.5%), Class 1=3 (37.5%)
+train	epoch: 0	loss: 0.0805		acc: 0.4583	lr: 0.001000
+  Validation loss improved: 0.1769 (best: 0.1769), acc: 0.6000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_1_epoch_0.pt
+train	epoch: 5	loss: 0.0813		acc: 0.5417	lr: 0.001000
+train	epoch: 10	loss: 0.0813		acc: 0.5417	lr: 0.001000
+train	epoch: 15	loss: 0.0822		acc: 0.5417	lr: 0.001000
+train	epoch: 20	loss: 0.0813		acc: 0.4583	lr: 0.001000
+train	epoch: 25	loss: 0.0813		acc: 0.4583	lr: 0.001000
+train	epoch: 30	loss: 0.0812		acc: 0.5417	lr: 0.001000
+train	epoch: 35	loss: 0.0812		acc: 0.5417	lr: 0.001000
+train	epoch: 40	loss: 0.0812		acc: 0.5417	lr: 0.001000
+train	epoch: 45	loss: 0.0811		acc: 0.4583	lr: 0.001000
+train	epoch: 50	loss: 0.0820		acc: 0.4583	lr: 0.001000
+train	epoch: 55	loss: 0.0811		acc: 0.5417	lr: 0.001000
+train	epoch: 60	loss: 0.0810		acc: 0.5417	lr: 0.001000
+train	epoch: 65	loss: 0.0828		acc: 0.4583	lr: 0.001000
+train	epoch: 70	loss: 0.0819		acc: 0.4583	lr: 0.001000
+train	epoch: 75	loss: 0.0818		acc: 0.5417	lr: 0.001000
+train	epoch: 80	loss: 0.0827		acc: 0.5417	lr: 0.001000
+  Learning rate reduced: 0.001000 -> 0.000500
+train	epoch: 85	loss: 0.0799		acc: 0.5417	lr: 0.000500
+train	epoch: 90	loss: 0.0817		acc: 0.4583	lr: 0.000500
+train	epoch: 95	loss: 0.0799		acc: 0.4583	lr: 0.000500
+train	epoch: 100	loss: 0.0799		acc: 0.5417	lr: 0.000500
+train	epoch: 105	loss: 0.0798		acc: 0.5417	lr: 0.000500
+train	epoch: 110	loss: 0.0807		acc: 0.5417	lr: 0.000500
+train	epoch: 115	loss: 0.0807		acc: 0.4583	lr: 0.000500
+train	epoch: 120	loss: 0.0798		acc: 0.4583	lr: 0.000500
+train	epoch: 125	loss: 0.0825		acc: 0.4583	lr: 0.000500
+train	epoch: 130	loss: 0.0807		acc: 0.5417	lr: 0.000500
+train	epoch: 135	loss: 0.0806		acc: 0.5417	lr: 0.000500
+train	epoch: 140	loss: 0.0806		acc: 0.4583	lr: 0.000500
+train	epoch: 145	loss: 0.0815		acc: 0.4583	lr: 0.000500
+train	epoch: 150	loss: 0.0806		acc: 0.5417	lr: 0.000500
+  Early stopping at epoch 150 (patience=30)
+  Loaded best model from epoch 0 (val_loss: 0.1769, val_acc: 0.6000, val_auc: 0.5000)
+X_train(29, 25, 116, 116)
+X_test(8, 25, 116, 116)
+Y_train(29,)
+Y_test(8,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.9231, 1.0909]
+
+[EXPERIMENT CONTEXT] Site: Caltech | Fold: 2
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 2:
+  Train: Class 0=13 (54.2%), Class 1=11 (45.8%)
+  Test: Class 0=4 (50.0%), Class 1=4 (50.0%)
+train	epoch: 0	loss: 0.0810		acc: 0.4583	lr: 0.001000
+  Validation loss improved: 0.1750 (best: 0.1750), acc: 0.6000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_2_epoch_0.pt
+train	epoch: 5	loss: 0.0808		acc: 0.4583	lr: 0.001000
+train	epoch: 10	loss: 0.0824		acc: 0.4583	lr: 0.001000
+train	epoch: 15	loss: 0.0819		acc: 0.4583	lr: 0.001000
+train	epoch: 20	loss: 0.0828		acc: 0.4583	lr: 0.001000
+train	epoch: 25	loss: 0.0813		acc: 0.4583	lr: 0.001000
+train	epoch: 30	loss: 0.0803		acc: 0.5417	lr: 0.001000
+train	epoch: 35	loss: 0.0822		acc: 0.5417	lr: 0.001000
+train	epoch: 40	loss: 0.0792		acc: 0.5417	lr: 0.001000
+train	epoch: 45	loss: 0.0821		acc: 0.5417	lr: 0.001000
+train	epoch: 50	loss: 0.0802		acc: 0.5417	lr: 0.001000
+train	epoch: 55	loss: 0.0811		acc: 0.5417	lr: 0.001000
+train	epoch: 60	loss: 0.0810		acc: 0.5417	lr: 0.001000
+train	epoch: 65	loss: 0.0810		acc: 0.4583	lr: 0.001000
+train	epoch: 70	loss: 0.0809		acc: 0.4583	lr: 0.001000
+train	epoch: 75	loss: 0.0800		acc: 0.4583	lr: 0.001000
+train	epoch: 80	loss: 0.0809		acc: 0.4583	lr: 0.001000
+  Learning rate reduced: 0.001000 -> 0.000500
+train	epoch: 85	loss: 0.0818		acc: 0.4583	lr: 0.000500
+train	epoch: 90	loss: 0.0790		acc: 0.4583	lr: 0.000500
+train	epoch: 95	loss: 0.0808		acc: 0.4583	lr: 0.000500
+train	epoch: 100	loss: 0.0808		acc: 0.4583	lr: 0.000500
+train	epoch: 105	loss: 0.0799		acc: 0.5417	lr: 0.000500
+train	epoch: 110	loss: 0.0789		acc: 0.5417	lr: 0.000500
+train	epoch: 115	loss: 0.0816		acc: 0.5417	lr: 0.000500
+train	epoch: 120	loss: 0.0816		acc: 0.5417	lr: 0.000500
+train	epoch: 125	loss: 0.0797		acc: 0.5417	lr: 0.000500
+train	epoch: 130	loss: 0.0797		acc: 0.5417	lr: 0.000500
+train	epoch: 135	loss: 0.0815		acc: 0.5417	lr: 0.000500
+train	epoch: 140	loss: 0.0806		acc: 0.4583	lr: 0.000500
+train	epoch: 145	loss: 0.0815		acc: 0.4583	lr: 0.000500
+train	epoch: 150	loss: 0.0814		acc: 0.4583	lr: 0.000500
+  Early stopping at epoch 150 (patience=30)
+  Loaded best model from epoch 0 (val_loss: 0.1750, val_acc: 0.6000, val_auc: 0.5000)
+X_train(30, 25, 116, 116)
+X_test(7, 25, 116, 116)
+Y_train(30,)
+Y_test(7,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [1.0000, 1.0000]
+
+[EXPERIMENT CONTEXT] Site: Caltech | Fold: 3
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 3:
+  Train: Class 0=12 (50.0%), Class 1=12 (50.0%)
+  Test: Class 0=5 (71.4%), Class 1=2 (28.6%)
+train	epoch: 0	loss: 0.0787		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1958 (best: 0.1958), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_0.pt
+train	epoch: 5	loss: 0.0787		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1947 (best: 0.1947), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_5.pt
+train	epoch: 10	loss: 0.0788		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1935 (best: 0.1935), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_10.pt
+train	epoch: 15	loss: 0.0817		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1925 (best: 0.1925), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_15.pt
+train	epoch: 20	loss: 0.0816		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1914 (best: 0.1914), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_20.pt
+train	epoch: 25	loss: 0.0815		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1904 (best: 0.1904), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_25.pt
+train	epoch: 30	loss: 0.0815		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1894 (best: 0.1894), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_30.pt
+train	epoch: 35	loss: 0.0814		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1884 (best: 0.1884), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_35.pt
+train	epoch: 40	loss: 0.0791		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1875 (best: 0.1875), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_40.pt
+train	epoch: 45	loss: 0.0834		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1866 (best: 0.1866), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_45.pt
+train	epoch: 50	loss: 0.0812		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1858 (best: 0.1858), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_50.pt
+train	epoch: 55	loss: 0.0830		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1850 (best: 0.1850), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_55.pt
+train	epoch: 60	loss: 0.0793		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1842 (best: 0.1842), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_60.pt
+train	epoch: 65	loss: 0.0827		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1835 (best: 0.1835), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_65.pt
+train	epoch: 70	loss: 0.0809		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1828 (best: 0.1828), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_70.pt
+train	epoch: 75	loss: 0.0823		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1821 (best: 0.1821), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_75.pt
+train	epoch: 80	loss: 0.0794		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1815 (best: 0.1815), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_80.pt
+train	epoch: 85	loss: 0.0807		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1809 (best: 0.1809), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_85.pt
+train	epoch: 90	loss: 0.0807		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1803 (best: 0.1803), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_90.pt
+train	epoch: 95	loss: 0.0806		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1798 (best: 0.1798), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_95.pt
+train	epoch: 100	loss: 0.0826		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1793 (best: 0.1793), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_100.pt
+train	epoch: 105	loss: 0.0805		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1789 (best: 0.1789), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_105.pt
+train	epoch: 110	loss: 0.0804		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1784 (best: 0.1784), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_110.pt
+train	epoch: 115	loss: 0.0796		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1780 (best: 0.1780), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_115.pt
+train	epoch: 120	loss: 0.0796		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1776 (best: 0.1776), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_120.pt
+train	epoch: 125	loss: 0.0803		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1773 (best: 0.1773), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_125.pt
+train	epoch: 130	loss: 0.0802		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1769 (best: 0.1769), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_130.pt
+train	epoch: 135	loss: 0.0796		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1766 (best: 0.1766), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_135.pt
+train	epoch: 140	loss: 0.0801		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1763 (best: 0.1763), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_140.pt
+train	epoch: 145	loss: 0.0800		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1761 (best: 0.1761), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_145.pt
+train	epoch: 150	loss: 0.0805		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1758 (best: 0.1758), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_150.pt
+train	epoch: 155	loss: 0.0799		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1756 (best: 0.1756), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_155.pt
+train	epoch: 160	loss: 0.0802		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1754 (best: 0.1754), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_160.pt
+train	epoch: 165	loss: 0.0798		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1752 (best: 0.1752), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_165.pt
+train	epoch: 170	loss: 0.0793		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1750 (best: 0.1750), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_170.pt
+train	epoch: 175	loss: 0.0797		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1748 (best: 0.1748), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_175.pt
+train	epoch: 180	loss: 0.0799		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1747 (best: 0.1747), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_180.pt
+train	epoch: 185	loss: 0.0798		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1745 (best: 0.1745), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_185.pt
+train	epoch: 190	loss: 0.0794		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1744 (best: 0.1744), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_190.pt
+train	epoch: 195	loss: 0.0794		acc: 0.5000	lr: 0.001000
+  Validation loss improved: 0.1743 (best: 0.1743), acc: 0.3333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_3_epoch_195.pt
+X_train(30, 25, 116, 116)
+X_test(7, 25, 116, 116)
+Y_train(30,)
+Y_test(7,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.8000, 1.3333]
+
+[EXPERIMENT CONTEXT] Site: Caltech | Fold: 4
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 4:
+  Train: Class 0=15 (62.5%), Class 1=9 (37.5%)
+  Test: Class 0=1 (14.3%), Class 1=6 (85.7%)
+  [WARNING] Significant class imbalance detected (>20% difference)
+train	epoch: 0	loss: 0.0846		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.2003 (best: 0.2003), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_0.pt
+train	epoch: 5	loss: 0.0788		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1993 (best: 0.1993), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_5.pt
+train	epoch: 10	loss: 0.0899		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1984 (best: 0.1984), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_10.pt
+train	epoch: 15	loss: 0.0734		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1975 (best: 0.1975), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_15.pt
+train	epoch: 20	loss: 0.0841		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1966 (best: 0.1966), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_20.pt
+train	epoch: 25	loss: 0.0788		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1958 (best: 0.1958), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_25.pt
+train	epoch: 30	loss: 0.0789		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1950 (best: 0.1950), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_30.pt
+train	epoch: 35	loss: 0.0740		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1942 (best: 0.1942), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_35.pt
+train	epoch: 40	loss: 0.0836		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1935 (best: 0.1935), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_40.pt
+train	epoch: 45	loss: 0.0835		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1928 (best: 0.1928), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_45.pt
+train	epoch: 50	loss: 0.0789		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1922 (best: 0.1922), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_50.pt
+train	epoch: 55	loss: 0.0789		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1916 (best: 0.1916), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_55.pt
+train	epoch: 60	loss: 0.0831		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1910 (best: 0.1910), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_60.pt
+train	epoch: 65	loss: 0.0789		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1905 (best: 0.1905), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_65.pt
+train	epoch: 70	loss: 0.0829		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1900 (best: 0.1900), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_70.pt
+train	epoch: 75	loss: 0.0828		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1895 (best: 0.1895), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_75.pt
+train	epoch: 80	loss: 0.0827		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1891 (best: 0.1891), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_80.pt
+train	epoch: 85	loss: 0.0826		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1887 (best: 0.1887), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_85.pt
+train	epoch: 90	loss: 0.0752		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1883 (best: 0.1883), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_90.pt
+train	epoch: 95	loss: 0.0824		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1880 (best: 0.1880), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_95.pt
+train	epoch: 100	loss: 0.0823		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1877 (best: 0.1877), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_100.pt
+train	epoch: 105	loss: 0.0788		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1874 (best: 0.1874), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_105.pt
+train	epoch: 110	loss: 0.0788		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1871 (best: 0.1871), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_110.pt
+train	epoch: 115	loss: 0.0754		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1869 (best: 0.1869), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_115.pt
+train	epoch: 120	loss: 0.0787		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1867 (best: 0.1867), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_120.pt
+train	epoch: 125	loss: 0.0787		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1865 (best: 0.1865), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_125.pt
+train	epoch: 130	loss: 0.0819		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1863 (best: 0.1863), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_130.pt
+train	epoch: 135	loss: 0.0787		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1861 (best: 0.1861), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_135.pt
+train	epoch: 140	loss: 0.0818		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1860 (best: 0.1860), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_140.pt
+train	epoch: 145	loss: 0.0786		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1858 (best: 0.1858), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_145.pt
+train	epoch: 150	loss: 0.0785		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1857 (best: 0.1857), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_150.pt
+train	epoch: 155	loss: 0.0784		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1856 (best: 0.1856), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_155.pt
+train	epoch: 160	loss: 0.0784		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1855 (best: 0.1855), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_160.pt
+train	epoch: 165	loss: 0.0754		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1854 (best: 0.1854), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_165.pt
+train	epoch: 170	loss: 0.0783		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1853 (best: 0.1853), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_170.pt
+train	epoch: 175	loss: 0.0843		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1853 (best: 0.1853), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_175.pt
+train	epoch: 180	loss: 0.0783		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1852 (best: 0.1852), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_180.pt
+train	epoch: 185	loss: 0.0782		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1852 (best: 0.1852), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_185.pt
+train	epoch: 190	loss: 0.0781		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1851 (best: 0.1851), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_190.pt
+train	epoch: 195	loss: 0.0840		acc: 0.6250	lr: 0.001000
+  Validation loss improved: 0.1851 (best: 0.1851), acc: 0.5000, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_4_epoch_195.pt
+X_train(30, 25, 116, 116)
+X_test(7, 25, 116, 116)
+Y_train(30,)
+Y_test(7,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.8571, 1.2000]
+
+[EXPERIMENT CONTEXT] Site: Caltech | Fold: 5
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 5:
+  Train: Class 0=14 (58.3%), Class 1=10 (41.7%)
+  Test: Class 0=4 (57.1%), Class 1=3 (42.9%)
+train	epoch: 0	loss: 0.0792		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2149 (best: 0.2149), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_0.pt
+train	epoch: 5	loss: 0.0852		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2129 (best: 0.2129), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_5.pt
+train	epoch: 10	loss: 0.0822		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2110 (best: 0.2110), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_10.pt
+train	epoch: 15	loss: 0.0821		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2091 (best: 0.2091), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_15.pt
+train	epoch: 20	loss: 0.0820		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2074 (best: 0.2074), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_20.pt
+train	epoch: 25	loss: 0.0819		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2057 (best: 0.2057), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_25.pt
+train	epoch: 30	loss: 0.0772		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2042 (best: 0.2042), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_30.pt
+train	epoch: 35	loss: 0.0773		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2029 (best: 0.2029), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_35.pt
+train	epoch: 40	loss: 0.0796		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2017 (best: 0.2017), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_40.pt
+train	epoch: 45	loss: 0.0796		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.2007 (best: 0.2007), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_45.pt
+train	epoch: 50	loss: 0.0796		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.1999 (best: 0.1999), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_50.pt
+train	epoch: 55	loss: 0.0855		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.1993 (best: 0.1993), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_55.pt
+train	epoch: 60	loss: 0.0815		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.1987 (best: 0.1987), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_60.pt
+train	epoch: 65	loss: 0.0815		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.1984 (best: 0.1984), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_65.pt
+train	epoch: 70	loss: 0.0832		acc: 0.5833	lr: 0.001000
+  Validation loss improved: 0.1981 (best: 0.1981), acc: 0.1667, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_70.pt
+train	epoch: 75	loss: 0.0813		acc: 0.4167	lr: 0.001000
+  Validation loss improved: 0.1979 (best: 0.1979), acc: 0.8333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_75.pt
+train	epoch: 80	loss: 0.0813		acc: 0.4167	lr: 0.001000
+  Validation loss improved: 0.1979 (best: 0.1979), acc: 0.8333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_80.pt
+train	epoch: 85	loss: 0.0812		acc: 0.4167	lr: 0.001000
+  Validation loss improved: 0.1978 (best: 0.1978), acc: 0.8333, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/Caltech/15_site/best_fold_5_epoch_85.pt
+train	epoch: 90	loss: 0.0794		acc: 0.4167	lr: 0.001000
+train	epoch: 95	loss: 0.0830		acc: 0.4167	lr: 0.001000
+train	epoch: 100	loss: 0.0793		acc: 0.4167	lr: 0.001000
+train	epoch: 105	loss: 0.0810		acc: 0.4167	lr: 0.001000
+train	epoch: 110	loss: 0.0829		acc: 0.4167	lr: 0.001000
+train	epoch: 115	loss: 0.0810		acc: 0.4167	lr: 0.001000
+train	epoch: 120	loss: 0.0790		acc: 0.4167	lr: 0.001000
+train	epoch: 125	loss: 0.0846		acc: 0.4167	lr: 0.001000
+train	epoch: 130	loss: 0.0808		acc: 0.5833	lr: 0.001000
+train	epoch: 135	loss: 0.0789		acc: 0.5833	lr: 0.001000
+train	epoch: 140	loss: 0.0789		acc: 0.5833	lr: 0.001000
+train	epoch: 145	loss: 0.0825		acc: 0.5833	lr: 0.001000
+train	epoch: 150	loss: 0.0806		acc: 0.5833	lr: 0.001000
+train	epoch: 155	loss: 0.0805		acc: 0.5833	lr: 0.001000
+train	epoch: 160	loss: 0.0786		acc: 0.5833	lr: 0.001000
+train	epoch: 165	loss: 0.0805		acc: 0.5833	lr: 0.001000
+  Learning rate reduced: 0.001000 -> 0.000500
+train	epoch: 170	loss: 0.0823		acc: 0.5833	lr: 0.000500
+train	epoch: 175	loss: 0.0785		acc: 0.5833	lr: 0.000500
+train	epoch: 180	loss: 0.0841		acc: 0.5833	lr: 0.000500
+train	epoch: 185	loss: 0.0766		acc: 0.5833	lr: 0.000500
+train	epoch: 190	loss: 0.0803		acc: 0.4167	lr: 0.000500
+train	epoch: 195	loss: 0.0839		acc: 0.4167	lr: 0.000500
+[DEBUG] Reached limit of 5 folds. Stopping.
+0-0.001-4-0.0-0.0000-0.0000-0.0000-0.0000-0.0000
+
+Results saved to ./result/Caltech/1/gnn_baseline_model-Caltech_site_result-0-0.001-4-0.0-2026-01-11 09-38-14.csv
+[Pretrain] Saved learned masks for Caltech to ./checkpoints/Caltech/masks
+[Pretrain] Completed for Caltech. Acc: 0

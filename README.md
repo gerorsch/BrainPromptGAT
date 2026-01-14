@@ -20,10 +20,10 @@ BrainPromptGAT/
 ├── main.py                     # Entry point with Optuna support
 ├── prepare_data.py             # Data preparation utilities
 ├── setup_data.py               # Data setup script
-├── generate_prompts.py         # Prompt generation (if applicable)
+├── generate_prompts.py         # Legacy ROI prompt script (deprecated)
 ├── modify_data_process.py      # Data processing modifications
 ├── data/
-│   └── roi_bert_embeddings.pt  # Pre-trained BERT embeddings for ROIs
+│   └── (optional legacy files) # Previously used for ROI textual prompts
 └── README.md                   # This file
 ```
 
@@ -103,6 +103,8 @@ python main.py --model gnn_baseline_model --site NYU --gat_heads 4 --gat_hidden_
 - `--gat_heads`: Number of attention heads (default: 4)
 - `--gat_hidden_dim`: Hidden dimension for GAT (default: 32)
 - `--gat_num_layers`: Number of GAT layers (default: 2)
+- `--gcn_num_layers`: Number of GCN frontend layers (0=disabled, 1-2=enabled, default: 0)
+- `--gcn_hidden_dim`: Hidden dimension for GCN layers (default: same as `gat_hidden_dim`)
 - `--temporal_strategy`: Temporal strategy (`mean` or `separate`, default: `mean`)
 - `--edge_threshold`: Threshold for graph sparsification (default: 0.0 = dense graph)
 - `--lr`: Learning rate (default: 0.001)
@@ -111,42 +113,39 @@ python main.py --model gnn_baseline_model --site NYU --gat_heads 4 --gat_hidden_
 - `--focal_gamma`: Focal Loss gamma parameter (default: 1.0)
 - `--lambda_tpk`: TopK Loss weight (default: 0.1)
 
+### Example: GCN+GAT Architecture
+
+To use a GCN frontend before GAT (which may help stabilize training and reduce overfitting):
+
+```bash
+python main.py --model gnn_baseline_model --site UCLA \
+  --gcn_num_layers 1 --gcn_hidden_dim 32 \
+  --gat_hidden_dim 32 --gat_heads 2 --gat_num_layers 2 \
+  --batch_size 4 --accumulation_steps 8 \
+  --edge_threshold 0.3 --loss_type focal
+```
+
+The GCN frontend applies spectral filtering to node features before the global mask and GAT processing, potentially providing more stable embeddings for the mask to operate on.
+
 ## Differences from Original BrainPrompt
 
 1. **Architecture**: GAT instead of Transformer
 2. **Data Format**: Correlation matrices (116x116) instead of vectors (6670)
 3. **Processing**: Graphs instead of sequences
 4. **Temporal**: Temporal mean or separate window processing
-
-## Implementation Status
-
-- [x] `graph_utils.py` - Matrix→graph conversion
-- [x] `gnn_baseline_model.py` - GAT baseline model
-- [x] `gnn_baseline_train.py` - Baseline training
-- [x] `braingnn_losses.py` - Loss functions (TopK, Consistency)
-- [x] `focal_loss_utils.py` - Focal Loss implementation
-- [x] `setting.py` - Configuration
-- [x] `utils.py` - Utilities
-- [x] `main.py` - Entry point
-- [ ] `gnn_target_model.py` - Model with prompts (future work)
-- [ ] `gnn_source1_train.py` - Mask prompt training (future work)
-- [ ] `gnn_source2_train.py` - LoRA training (future work)
-- [ ] `gnn_target_train.py` - Target training (future work)
+5. **Prompts**: This directory does **not** implement the multi-level textual prompts (ROI/subject/disease) of the BrainPrompt paper; it only keeps a **structural mask prompt** (global adjacency mask) analogous to matrix \(w\).
 
 ## Key Features
 
-- **Semantic Prompt Injection**: Pre-trained BERT embeddings for each ROI
-- **Learnable Global Adjacency Mask**: Consensus graph that filters noisy connections
-- **Multi-layer GAT Encoder**: Graph attention with edge attributes
-- **Global Attention Pooling**: Aggregates node features to graph-level
-- **Comprehensive Loss Functions**: Focal Loss, TopK Loss, Diversity Loss, L1 regularization
-- **5-fold Cross-Validation**: Robust evaluation
-- **Early Stopping**: Prevents overfitting
-- **Learning Rate Scheduling**: Adaptive LR reduction
+- **GAT Backbone**: Multi-layer graph attention network with edge attributes
+- **Optional GCN Frontend**: Can use 1-2 GCN layers as a preprocessor before GAT to smooth node features and potentially stabilize mask learning (disabled by default, enable with `--gcn_num_layers 1`)
+- **Learnable Global Adjacency Mask**: Consensus graph that filters noisy connections (L1-regularized, analogous to matrix \(w\) in BrainPrompt)
+- **Flexible Pooling**: Global attention, mean or max pooling
+- **Comprehensive Loss Functions**: Focal Loss or BCE, TopK Loss, Diversity Loss, L1 regularization of the mask
+- **5-fold Cross-Validation**: Robust evaluation with early stopping and LR scheduling
 
-## Notes
+## Relationship to `BrainPrompt/`
 
-- Baseline model is functional and ready for testing
-- Models with prompt learning will be implemented in subsequent phases
-- Default temporal strategy is `mean` (average of 25 windows)
+- `BrainPrompt/`: Fiel implementation of the BrainPrompt paper (Transformer + multi-level prompts).
+- `BrainPromptGAT/`: GAT-based **baseline** inspired by that paper, focusing on graph structure and a global mask prompt, **without** textual prompts.
 

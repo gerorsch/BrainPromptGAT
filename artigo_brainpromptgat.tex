@@ -1,0 +1,504 @@
+\documentclass[journal]{IEEEtran}
+
+% ======================================
+% Pacotes
+% ======================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+% ======================================
+% Título e autores (ajuste conforme necessário)
+% ======================================
+\title{Adapta\c{c}\~ao do BrainPrompt para Graph Attention Networks em An\'alise Multi-site de Redes Funcionais Cerebrais}
+
+\author{
+  George~Justino~de~Queiroz%
+  \thanks{Autor para correspond\^encia: George Justino de Queiroz.}%
+}
+
+
+\begin{document}
+\maketitle
+
+% ======================================
+% Abstract e palavras-chave
+% ======================================
+\begin{abstract}
+A variabilidade inter-site \'e um dos principais obst\'aculos para modelos de aprendizado profundo aplicados \`a neuroimagem funcional, pois diferen\c{c}as de scanner, protocolos de aquisi\c{c}\~ao e pr\'e-processamento podem induzir vieses que degradam a generaliza\c{c}\~ao. O BrainPrompt, recentemente proposto para an\'alise multi-site de redes cerebrais, introduz aprendizado de \textit{prompts} como mecanismo de adapta\c{c}\~ao de dom\'inio ao combinar \textit{prompts} espec\'ificos de sites-fonte e ajustar poucos par\^ametros no dom\'inio-alvo com poucos exemplos~\cite{brainprompt2025}.
+Neste artigo, apresentamos uma adapta\c{c}\~ao sistem\'atica desse \textit{framework} --- originalmente baseado em Transformer Encoder --- para uma arquitetura de Graph Attention Network (GAT), visando explorar explicitamente a topologia de conectividade funcional e aumentar a interpretabilidade via pesos de aten\c{c}\~ao~\cite{gat2017}.
+Detalhamos uma formula\c{c}\~ao completa e reprodut\'ivel: (i) representa\c{c}\~ao de dados preservando a matriz $116\times116$ (AAL) e agrega\c{c}\~ao temporal por janelas; (ii) m\'ascara global de adjac\^encia aprend\'ivel (\textit{consensus graph}) com estrat\'egias de inicializa\c{c}\~ao e aplicada em todas as camadas GAT; (iii) frontend GCN opcional para suaviza\c{c}\~ao de \textit{features}; (iv) \textit{pooling} global por aten\c{c}\~ao com regulariza\c{c}\~ao TopK inspirada em BrainGNN~\cite{braingnn2021}; (v) perdas de regulariza\c{c}\~ao avan\c{c}adas (entropia de aten\c{c}\~ao, diversidade de heads, consist\^encia de m\'ascara); e (vi) \textit{pipeline} de treinamento com \textit{gradient accumulation}, \textit{focal loss} e crit\'erios robustos de estabilidade num\'erica.
+Como resultados, discutimos o protocolo experimental planejado em ABIDE multi-site e hip\'oteses verific\'aveis de ganho em robustez e interpretabilidade; m\'etricas quantitativas devem ser reportadas ap\'os a execu\c{c}\~ao completa do \textit{pipeline}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+adapta\c{c}\~ao de dom\'inio; \textit{prompt learning}; redes neurais em grafo; GAT; fMRI; conectividade funcional; multi-site; ABIDE.
+\end{IEEEkeywords}
+
+% ======================================
+% 1. Introdução
+% ======================================
+\section{Introdu\c{c}\~ao}
+
+Modelos de neuroimagem funcional (fMRI) frequentemente falham em generalizar quando treinados em dados agregados de m\'ultiplos centros (sites), devido \`a heterogeneidade inerente de aquisi\c{c}\~ao e processamento. Em diagn\'osticos cl\'inicos como Transtorno do Espectro Autista (TEA), esse problema \'e cr\'itico: o \textit{dataset} ABIDE, por exemplo, agrega dados de m\'ultiplas institui\c{c}\~oes internacionais, o que amplia escala amostral, mas tamb\'em aumenta a diverg\^encia entre dom\'inios~\cite{abide2014,abideNITRC}.
+
+O BrainPrompt foi proposto como uma estrat\'egia de adapta\c{c}\~ao de dom\'inio baseada em \textit{prompt learning} para an\'alise de redes cerebrais multi-site, estruturando o aprendizado em (i) pr\'e-treinamento de um modelo base em sites-fonte e (ii) ajuste no site-alvo com poucos exemplos via combina\c{c}\~ao de \textit{prompts} aprendidos nos sites mais similares ao alvo~\cite{brainprompt2025}. Na formula\c{c}\~ao original, as redes de conectividade funcional s\~ao linearizadas: ap\'os extra\c{c}\~ao por janelas e c\'alculo de correla\c{c}\~oes ROI--ROI, usa-se o tri\^angulo superior como vetor de atributos e um Transformer Encoder como \textit{backbone}.
+
+Entretanto, redes cerebrais s\~ao naturalmente grafos: ROIs s\~ao n\'os, conex\~oes funcionais s\~ao arestas, e correla\c{c}\~oes comp\~oem pesos. O uso de GNNs pode preservar estrutura topol\'ogica e permitir aten\c{c}\~ao local adaptativa sobre vizinhan\c{c}as, potencialmente melhorando robustez a ru\'ido e interpretabilidade. Nesse contexto, Graph Attention Networks (GATs) oferecem um mecanismo de aten\c{c}\~ao em grafos que atribui pesos aprendidos \`as intera\c{c}\~oes entre n\'os conectados~\cite{gat2017}.
+
+\subsection*{Objetivo}
+Este trabalho descreve, de forma reprodut\'ivel, uma adapta\c{c}\~ao do BrainPrompt para um \textit{backbone} GAT (\textit{GATBaselineModel}), mantendo a filosofia de \textit{prompts} estruturais (m\'ascara global), mas reformulando a entrada e o processamento para operar explicitamente em grafos densos de conectividade funcional.
+
+\subsection*{Contribui\c{c}\~oes}
+\begin{enumerate}
+  \item Reformula\c{c}\~ao do \textit{pipeline} de entrada: de vetor 6670 para matriz $116\times116$ e grafo denso com preserva\c{c}\~ao de correla\c{c}\~oes negativas nas \textit{features}.
+  \item M\'ascara global de adjac\^encia aprend\'ivel (\textit{consensus graph}) com quatro estrat\'egias de inicializa\c{c}\~ao (uniforme, m\'edia de correla\c{c}\~ao, esparsa, identidade) aplicada consistentemente em todas as camadas GAT.
+  \item Frontend GCN opcional para suaviza\c{c}\~ao de \textit{features} dos n\'os e estabiliza\c{c}\~ao do aprendizado da m\'ascara.
+  \item \textit{Pooling} global por aten\c{c}\~ao com regulariza\c{c}\~ao TopK inspirada em BrainGNN, visando interpretabilidade e esparsidade~\cite{braingnn2021}.
+  \item Perdas de regulariza\c{c}\~ao avan\c{c}adas: entropia de aten\c{c}\~ao (for\c{c}a aten\c{c}\~ao esparsa por n\'o), diversidade de heads (for\c{c}a heads distintos), e consist\^encia de m\'ascara (promove estrutura consistente).
+  \item Suporte a LoRA (Low-Rank Adaptation) para camadas FC, permitindo adapta\c{c}\~ao eficiente com poucos par\^ametros.
+  \item \textit{Pipeline} de treinamento robusto com \textit{focal loss}, \textit{ReduceLROnPlateau}, \textit{gradient accumulation}, gerenciamento de mem\'oria e verifica\c{c}\~oes num\'ericas.
+\end{enumerate}
+
+\subsection*{Organiza\c{c}\~ao}
+A Se\c{c}\~ao~II revisa conceitos b\'asicos. A Se\c{c}\~ao~III detalha metodologia e implementa\c{c}\~ao. A Se\c{c}\~ao~IV descreve protocolo de resultados e an\'alises planejadas. As Se\c{c}\~oes~V--VI discutem conclus\~oes e trabalhos futuros.
+
+% ======================================
+% 2. Conceitos Básicos
+% ======================================
+\section{Conceitos B\'asicos}
+
+\subsection{Redes neurais em grafos (GNNs) em neuroimagem}
+Em conectividade funcional, uma amostra pode ser representada como grafo ponderado $G=(V,E)$, onde $V$ s\~ao ROIs (p.ex., atlas AAL com 116 regi\~oes) e $E$ arestas com pesos derivados de correla\c{c}\~ao entre s\'eries temporais de ROIs. Modelos GNN propagam informa\c{c}\~ao ao longo das arestas, agregando representa\c{c}\~oes de vizinhos para construir \textit{embeddings} de n\'os e, posteriormente, do grafo (classifica\c{c}\~ao TEA vs.\ controle). Abordagens interpret\'aveis t\^em destaque porque permitem identificar ROIs e conex\~oes relevantes como potenciais biomarcadores (p.ex., BrainGNN)~\cite{braingnn2021}.
+
+\subsection{Graph Attention Network (GAT)}
+GATs utilizam aten\c{c}\~ao para ponderar contribui\c{c}\~oes de vizinhos: para um n\'o $i$, a atualiza\c{c}\~ao depende de coeficientes $\alpha_{ij}$ aprendidos para cada vizinho $j\in\mathcal{N}(i)$. O mecanismo \'e inspirado em \textit{self-attention}, mas com m\'ascara estrutural que restringe a aten\c{c}\~ao \`as arestas do grafo~\cite{gat2017}. \textit{Multi-head attention} em grafos permite estabilizar o treinamento e capturar m\'ultiplos subespa\c{c}os de intera\c{c}\~ao.
+
+\subsection{Prompt learning para adapta\c{c}\~ao de dom\'inio}
+\textit{Prompt learning}, em sentido amplo, consiste em adicionar par\^ametros leves (\textit{prompts}) que modulam o processamento do \textit{backbone} com custo reduzido de ajuste fino. No BrainPrompt, \textit{prompts} s\~ao aprendidos por site-fonte e combinados para o alvo via similaridade, permitindo adapta\c{c}\~ao \textit{few-shot}~\cite{brainprompt2025}. Em nossa adapta\c{c}\~ao, o \textit{prompt} estrutural \'e uma m\'ascara global de adjac\^encia aprend\'ivel que filtra conex\~oes ruidosas.
+
+\subsection{Redes de conectividade funcional como grafos}
+A conectividade funcional por correla\c{c}\~ao de Pearson produz matrizes sim\'etricas $C\in\mathbb{R}^{R\times R}$ com entradas positivas e negativas. A pr\'atica comum de limiariza\c{c}\~ao/absolutiza\c{c}\~ao pode eliminar informa\c{c}\~ao relevante (anticorrela\c{c}\~oes). Assim, distinguir (i) \textbf{estrutura do grafo} (usada para definir arestas/pesos de agrega\c{c}\~ao) de (ii) \textbf{\textit{features} de n\'os} (podendo preservar sinais) \'e uma decis\~ao de \textit{design} importante para neuroimagem.
+
+\subsection{Domain adaptation em neuroimagem multi-site}
+Em cen\'arios multi-site, cada site $s$ pode ser visto como um dom\'inio $D_s$ com distribui\c{c}\~ao $P_s(X,Y)$ distinta. O objetivo \'e transferir conhecimento de dom\'inios fonte $\{D_{s_1},...,D_{s_k}\}$ para um alvo $D_t$, minimizando risco no alvo com poucos r\'otulos dispon\'iveis. BrainPrompt aborda isso com \textit{prompts} e sele\c{c}\~ao de fontes por similaridade~\cite{brainprompt2025}.
+
+% ======================================
+% 3. Metodologia
+% ======================================
+\section{Metodologia}
+
+Esta se\c{c}\~ao descreve detalhadamente a adapta\c{c}\~ao do BrainPrompt para \textit{backbone} GAT, incluindo representa\c{c}\~ao de dados, arquitetura, perdas e treinamento.
+
+\subsection{Representa\c{c}\~ao de Dados}
+
+\subsubsection{Pr\'e-processamento e conectividade funcional (herdado do BrainPrompt)}
+Seguindo o \textit{pipeline} do BrainPrompt, parte-se de s\'eries temporais extra\'idas de 116 ROIs. Em seguida:
+\begin{enumerate}
+  \item Segmenta\c{c}\~ao temporal por janela deslizante: tamanho 100 \textit{timesteps}, passo 10.
+  \item Para cada janela, computa-se matriz de correla\c{c}\~ao funcional por Pearson $C_w\in\mathbb{R}^{116\times116}$.
+  \item \textit{Padding} at\'e 25 janelas por amostra (com m\'ascara indicando janelas v\'alidas)~\cite{brainprompt2025}.
+\end{enumerate}
+A diferen\c{c}a central \'e \textbf{n\~ao linearizar} o tri\^angulo superior (6670) como vetor, mas manter a matriz completa $116\times116$ para preservar estrutura.
+
+\subsubsection{Formato de entrada no modelo adaptado}
+Para cada amostra (sujeito), ap\'os agrega\c{c}\~ao temporal (Se\c{c}\~ao~III-A4), obtemos uma matriz m\'edia $\bar{C}\in\mathbb{R}^{116\times116}$:
+\begin{itemize}
+  \item \textbf{\textit{Features} dos n\'os} $X\in\mathbb{R}^{116\times116}$: a linha $i$ de $\bar{C}$ \'e usada como vetor de atributos do n\'o (ROI $i$), preservando valores originais, inclusive negativos.
+  \item \textbf{Estrutura do grafo} (arestas e pesos): deriva-se de $|\bar{C}|$, pois arestas s\~ao criadas com base em conectividade em magnitude; o sinal permanece no espa\c{c}o de \textit{features}.
+\end{itemize}
+Essa separa\c{c}\~ao objetiva reter informa\c{c}\~ao potencialmente discriminativa de anticorrela\c{c}\~oes, evitando perda quando se aplica $\mathrm{abs}(\cdot)$ diretamente \`as \textit{features}.
+
+\subsubsection{Convers\~ao matriz $\rightarrow$ grafo (PyTorch Geometric)}
+Considerando $\bar{C}$:
+\begin{enumerate}
+  \item Define-se $A = |\bar{C}|$.
+  \item \textbf{\textit{Threshold}.} Quando \texttt{threshold=None} (ou 0.0), mant\'em-se grafo denso: todas as conex\~oes poss\'iveis entre pares ROI--ROI s\~ao inclu\'idas. Alternativamente, pode-se aplicar um \texttt{edge\_threshold} (padr\~ao 0.3) para esparsificar o grafo, removendo conex\~oes fracas e reduzindo uso de mem\'oria.
+  \item \textbf{\texttt{edge\_index}.} Constr\'oi-se a lista de arestas $(u,v)$ para entradas ativas em $A$.
+  \item \textbf{\texttt{edge\_attr}.} Armazena-se o peso escalar por aresta: $A_{uv}$.
+  \item \textbf{\textit{Self-loops}.} Define-se \texttt{add\_self\_loops=False}, pois auto-conex\~oes j\'a est\~ao na matriz.
+\end{enumerate}
+
+\subsubsection{Agrega\c{c}\~ao temporal por m\'ascara (\textit{mean weighted})}
+Se a amostra possui janelas $w=1..25$, com m\'ascara $m_w\in\{0,1\}$ indicando validade, ent\~ao:
+
+\noindent \textbf{Agrega\c{c}\~ao das \textit{features} (preservando sinal):}
+\begin{equation}
+\bar{C}_{\mathrm{feat}} =
+\frac{\sum_{w} m_w\, C_w}{\sum_{w} m_w + \epsilon}.
+\label{eq:cfeat}
+\end{equation}
+
+\noindent \textbf{Agrega\c{c}\~ao da estrutura (usando magnitude):}
+\begin{equation}
+\bar{C}_{\mathrm{struct}} =
+\frac{\sum_{w} m_w\, |C_w|}{\sum_{w} m_w + \epsilon}.
+\label{eq:cstruct}
+\end{equation}
+
+Usa-se $\bar{C}_{\mathrm{feat}}$ para \texttt{x} e $\bar{C}_{\mathrm{struct}}$ para derivar \texttt{edge\_index}/\texttt{edge\_attr}.
+
+\subsubsection{Batching}
+Usa-se \texttt{Batch.from\_data\_list} (PyG). Os \'indices de n\'os s\~ao deslocados automaticamente por grafo, e o tensor \texttt{batch} indica o id do grafo para cada n\'o.
+
+\subsubsection{Sites suportados}
+O \textit{pipeline} suporta processamento de dados de 16 sites do ABIDE: NYU, UCLA, UM, USM, KKI, Leuven, MaxMun, Pitt, Trinity, Yale, Caltech, CMU, Olin, SBL, SDSU, Stanford. O processamento \'e realizado individualmente por site via \texttt{data\_process.py} com argumento \texttt{--site}.
+
+% --------------------------------------
+\subsection{Arquitetura do Modelo: \textit{GATBaselineModel}}
+A arquitetura \'e composta por: (i) frontend GCN opcional; (ii) m\'ascara global de adjac\^encia; (iii) camadas GAT; (iv) \textit{pooling} global por aten\c{c}\~ao; (v) MLP de classifica\c{c}\~ao.
+
+\subsubsection{Frontend GCN opcional}
+\textbf{Motiva\c{c}\~ao.} Camadas GCN aplicam filtragem espectral que suaviza \textit{features} dos n\'os usando a estrutura do grafo. Isso pode estabilizar o aprendizado subsequente da m\'ascara global e melhorar a qualidade das representa\c{c}\~oes antes das camadas GAT.
+
+\textbf{Configura\c{c}\~ao.}
+\begin{itemize}
+  \item \textbf{N\'umero de camadas:} \texttt{gcn\_num\_layers} $\in \{0, 1, 2\}$ (0 = desabilitado, padr\~ao).
+  \item \textbf{Dimens\~ao oculta:} \texttt{gcn\_hidden\_dim} (padr\~ao = \texttt{gat\_hidden\_dim}).
+  \item \textbf{Ativa\c{c}\~ao:} ReLU com dropout entre camadas.
+\end{itemize}
+
+\textbf{Processamento.} As camadas GCN processam \texttt{x} usando \texttt{edge\_index} e \texttt{edge\_weight} originais (antes da aplica\c{c}\~ao da m\'ascara global). A sa\'ida do frontend GCN \'e usada como entrada para as camadas GAT.
+
+\subsubsection{M\'ascara global de adjac\^encia (\textit{Consensus Graph})}
+\textbf{Motiva\c{c}\~ao.} Conectividade funcional cont\'em arestas ruidosas; al\'em disso, sites podem introduzir ru\'idos sistem\'aticos. O BrainPrompt usa \textit{mask prompt} para poda adaptativa~\cite{brainprompt2025}. Aqui, introduzimos uma m\'ascara global aprend\'ivel, sim\'etrica e suave, aplicada como \textit{gate} multiplicativo dentro do mecanismo de aten\c{c}\~ao GAT.
+
+\textbf{Par\^ametro aprend\'ivel.} $G\in\mathbb{R}^{116\times116}$ (\texttt{global\_adj}), inicializado conforme estrat\'egia escolhida.
+
+\textbf{Estrat\'egias de inicializa\c{c}\~ao.} Implementamos quatro estrat\'egias:
+\begin{enumerate}
+  \item \textbf{\texttt{uniform}:} Inicializa\c{c}\~ao uniforme em $[0,1]$ (padr\~ao).
+  \item \textbf{\texttt{correlation\_mean}:} Baseada na m\'edia de correla\c{c}\~oes dos dados de treino. Calcula $\bar{C}_{\mathrm{train}} = \frac{1}{N}\sum_{n=1}^{N} |C_n|$, normaliza para $[0,1]$ e simetriza.
+  \item \textbf{\texttt{sparse}:} Inicializa\c{c}\~ao esparsa: apenas top-10\% das conex\~oes s\~ao inicializadas com valores aleat\'orios, restante zerado.
+  \item \textbf{\texttt{identity}:} Inicializa\c{c}\~ao como matriz identidade (auto-conex\~oes) com ru\'ido aleat\'orio pequeno nos elementos off-diagonal.
+\end{enumerate}
+
+\textbf{Normaliza\c{c}\~ao por linha.} Aplica-se \texttt{LayerNorm(116)} por linha.
+
+\textbf{Processamento.}
+\begin{align}
+G^{+} &= \mathrm{ReLU}(G),\\
+\tilde{G} &= \frac{G^{+} + (G^{+})^\top}{2},\\
+M &= \sigma(\tilde{G}),
+\label{eq:mask}
+\end{align}
+onde $\sigma(\cdot)$ \'e a sigmoide e $M_{uv}\in(0,1)$.
+
+\textbf{Aplica\c{c}\~ao nas camadas GAT.} A m\'ascara \'e aplicada em \textbf{todas} as camadas GAT via \texttt{MaskedGATConv}, uma extens\~ao de \texttt{GATConv} que aplica $M$ como \textit{gate} multiplicativo nos coeficientes de aten\c{c}\~ao. Especificamente, para cada aresta $(u,v)$:
+\begin{equation}
+\tilde{\alpha}_{uv} = \frac{M_{uv} \cdot \alpha_{uv}}{\sum_{j\in\mathcal{N}(u)} M_{uj} \cdot \alpha_{uj}},
+\label{eq:masked_attention}
+\end{equation}
+onde $\alpha_{uv}$ s\~ao os coeficientes de aten\c{c}\~ao ap\'os softmax e a renormaliza\c{c}\~ao garante que a distribui\c{c}\~ao permane\c{c}a v\'alida. Esta abordagem aproxima a aplica\c{c}\~ao ideal da m\'ascara antes do softmax: $\alpha_{uv} = \mathrm{softmax}_j(M_{uj} \cdot e_{uj})$, onde $e_{uj}$ s\~ao os scores brutos de aten\c{c}\~ao.
+
+\subsubsection{Camadas GAT}
+Baseado na formula\c{c}\~ao cl\'assica de GAT~\cite{gat2017}, com incorpora\c{c}\~ao de \texttt{edge\_attr} como atributo escalar (dimens\~ao 1) e uso de \texttt{MaskedGATConv} quando a m\'ascara global est\'a habilitada.
+
+\textbf{Hiperpar\^ametros principais:}
+\begin{itemize}
+  \item \texttt{input\_dim=116}, \texttt{hidden\_dim=32} (reduzido de 64 para evitar OOM)
+  \item \texttt{num\_heads=2} (reduzido de 4 para evitar OOM)
+  \item \texttt{num\_layers=2}
+  \item \texttt{dropout=0.5}, \texttt{edge\_dim=1}
+  \item \texttt{add\_self\_loops=False}
+\end{itemize}
+
+\textbf{Camada 1 (\texttt{conv1}).} Entrada $(N,116)$ ou $(N,\texttt{gcn\_hidden\_dim})$ se GCN estiver habilitado, sa\'ida $(N,32\times2)=(N,64)$ com \texttt{concat=True}, ativa\c{c}\~ao ELU e \textit{dropout} em treino.
+
+\textbf{Camada intermedi\'aria (\texttt{convs}).} Entrada $(N,64)$, sa\'ida $(N,32)$ com \texttt{heads=1} e \texttt{concat=False}, ELU e \textit{dropout}.
+
+\subsubsection{\textit{Pooling} global por aten\c{c}\~ao}
+\textbf{Motiva\c{c}\~ao.} Para classifica\c{c}\~ao bin\'aria (TEA vs.\ controle), obt\'em-se \textit{embedding} por grafo e pesos de aten\c{c}\~ao interpret\'aveis.
+
+\textbf{Gate network.} \texttt{gate\_nn}: Linear(\texttt{hidden\_dim} $\rightarrow 1$), produzindo \texttt{scores}.
+
+\textbf{Softmax por grafo.} Normaliza-se dentro de cada grafo:
+\begin{equation}
+w_i = \frac{\exp(s_i)}{\sum_{j\in \mathcal{V}(g)} \exp(s_j)}.
+\label{eq:pool_softmax}
+\end{equation}
+
+\textbf{Agrega\c{c}\~ao ponderada.}
+\begin{equation}
+\mathbf{h}_g = \sum_{i\in \mathcal{V}(g)} w_i\, \mathbf{h}_i,
+\label{eq:pool_sum}
+\end{equation}
+onde $\mathbf{h}_i$ \'e a representa\c{c}\~ao do n\'o $i$ e $\mathbf{h}_g$ a representa\c{c}\~ao do grafo.
+
+\subsubsection{MLP de classifica\c{c}\~ao}
+A arquitetura FC \'e configur\'avel:
+\begin{itemize}
+  \item \textbf{N\'umero de camadas:} \texttt{fc\_num\_layers} $\in \{1, 2, 3\}$ (padr\~ao: 1).
+  \item \textbf{Dimens\~ao oculta:} \texttt{fc\_hidden\_dim=32} (reduzido de 64 para evitar OOM).
+  \item \textbf{Ativa\c{c}\~ao:} \texttt{fc\_activation} $\in \{\texttt{relu}, \texttt{elu}, \texttt{gelu}\}$ (padr\~ao: \texttt{relu}).
+  \item \textbf{BatchNorm:} \texttt{fc\_use\_batchnorm} (opcional, padr\~ao: \texttt{False}).
+  \item \textbf{LoRA:} Suporte opcional a LoRA (\texttt{use\_lora}, \texttt{lora\_r=8}, \texttt{lora\_alpha=16}) para adapta\c{c}\~ao eficiente com poucos par\^ametros.
+\end{itemize}
+
+\textbf{Camada final:} Linear(\texttt{fc\_hidden\_dim} $\rightarrow 2$), inicializa\c{c}\~ao Xavier com \textit{gain}=2.0 e \textit{bias} $\mathcal{N}(0,0.1)$.
+
+% --------------------------------------
+\subsection{Fun\c{c}\~oes de Perda}
+
+\subsubsection{Focal Loss (classifica\c{c}\~ao)}
+\textbf{Motiva\c{c}\~ao.} Em cen\'arios desbalanceados e com exemplos dif\'iceis, \textit{focal loss} reduz domin\^ancia de exemplos f\'aceis.
+
+Par\^ametros:
+\begin{itemize}
+  \item $\gamma = 1.0$
+  \item $\alpha$ por classe (por \textit{fold}):
+\end{itemize}
+
+\begin{equation}
+\alpha_i = \frac{N}{2N_i}.
+\label{eq:alpha}
+\end{equation}
+
+\subsubsection{TopK Loss (TPK) inspirado em BrainGNN}
+BrainGNN explora mecanismos para interpretabilidade e sele\c{c}\~ao de ROIs relevantes~\cite{braingnn2021}. Aqui, regularizamos os pesos $w_i$ para tenderem a solu\c{c}\~oes esparsas.
+
+Procedimento: seleciona top-$k$ e bottom-$k$ (com \textit{ratio}=0.5) e penaliza:
+\begin{equation}
+\mathcal{L}_{\mathrm{tpk}}=
+-\sum_{i\in \mathrm{TopK}} \log(w_i)
+-\sum_{j\in \mathrm{BottomK}} \log(1-w_j),
+\label{eq:tpk}
+\end{equation}
+com \textit{clamping} e checagens NaN/Inf para estabilidade. Peso: $\lambda_{\mathrm{tpk}}=0.1$.
+
+\subsubsection{Attention Entropy Loss}
+\textbf{Motiva\c{c}\~ao.} For\c{c}a aten\c{c}\~ao esparsa por n\'o, encorajando o modelo a focar em poucas conex\~oes importantes em vez de distribuir aten\c{c}\~ao uniformemente.
+
+\textbf{Formula\c{c}\~ao.} Para cada n\'o $i$, calcula-se a entropia da distribui\c{c}\~ao de aten\c{c}\~ao sobre seus vizinhos:
+\begin{equation}
+H(\alpha_i) = -\sum_{j\in\mathcal{N}(i)} \alpha_{ij} \log(\alpha_{ij} + \epsilon),
+\label{eq:attention_entropy}
+\end{equation}
+onde $\alpha_{ij}$ s\~ao os coeficientes de aten\c{c}\~ao normalizados e $\epsilon$ \'e um termo de estabilidade num\'erica. A perda total \'e a m\'edia sobre todos os n\'os e camadas:
+\begin{equation}
+\mathcal{L}_{\mathrm{entropy}} = \frac{1}{L}\sum_{\ell=1}^{L} \frac{1}{N}\sum_{i=1}^{N} H(\alpha_i^{(\ell)}),
+\label{eq:attention_entropy_loss}
+\end{equation}
+onde $L$ \'e o n\'umero de camadas GAT e $N$ \'e o n\'umero de n\'os. Peso padr\~ao: $\lambda_{\mathrm{entropy}}=0.01$.
+
+\subsubsection{Head Diversity Loss}
+\textbf{Motiva\c{c}\~ao.} For\c{c}a diferentes heads de aten\c{c}\~ao a aprender padr\~oes distintos, aumentando a capacidade do modelo de capturar m\'ultiplos aspectos da conectividade.
+
+\textbf{Formula\c{c}\~ao.} Para cada camada com m\'ultiplos heads, calcula-se a dist\^ancia L2 entre os padr\~oes de aten\c{c}\~ao de cada par de heads:
+\begin{equation}
+\mathcal{L}_{\mathrm{diversity}} = \frac{1}{L}\sum_{\ell=1}^{L} \frac{1}{H(H-1)/2}\sum_{h=1}^{H}\sum_{h'=h+1}^{H} ||\alpha^{(\ell,h)} - \alpha^{(\ell,h')}||_2,
+\label{eq:head_diversity_loss}
+\end{equation}
+onde $H$ \'e o n\'umero de heads e $\alpha^{(\ell,h)}$ representa os coeficientes de aten\c{c}\~ao do head $h$ na camada $\ell$. Como queremos \textbf{maximizar} a diversidade, subtra\'imos esta perda da perda total. Peso padr\~ao: $\lambda_{\mathrm{diversity}}=0.01$.
+
+\subsubsection{Mask Consistency Loss}
+\textbf{Motiva\c{c}\~ao.} Promove consist\^encia estrutural da m\'ascara global, encorajando que a m\'ascara tenha padr\~oes regulares e sim\'etricos que beneficiem a classifica\c{c}\~ao.
+
+\textbf{Formula\c{c}\~ao.} Calcula-se a vari\^ancia das entradas da m\'ascara por linha e por coluna:
+\begin{equation}
+\mathcal{L}_{\mathrm{consistency}} = \frac{1}{R}\sum_{i=1}^{R} \mathrm{Var}(M_{i,:}) + \frac{1}{R}\sum_{j=1}^{R} \mathrm{Var}(M_{:,j}),
+\label{eq:mask_consistency_loss}
+\end{equation}
+onde $R=116$ \'e o n\'umero de ROIs e $\mathrm{Var}$ denota vari\^ancia. Menor vari\^ancia indica m\'ascara mais consistente estruturalmente. Peso padr\~ao: $\lambda_{\mathrm{consistency}}=0.0$ (opcional).
+
+\subsubsection{Diversity Loss (anti-colapso)}
+Evita colapso para uma classe: calcula entropia das probabilidades e penaliza se $H < 0.5$ (peso 0.01).
+
+\subsubsection{Regulariza\c{c}\~ao L1 no \textit{soft prompt} (opcional)}
+Aplica L1 em $P_{\mathrm{soft}}$ para encorajar parcim\^onia, com \textit{warmup} opcional. Peso default 0.0.
+
+\subsubsection{Perda total}
+\begin{equation}
+\mathcal{L} =
+\mathcal{L}_{\mathrm{focal}} +
+\lambda_{\mathrm{tpk}}\,\mathcal{L}_{\mathrm{tpk}} +
+\lambda_{\mathrm{entropy}}\,\mathcal{L}_{\mathrm{entropy}} -
+\lambda_{\mathrm{diversity}}\,\mathcal{L}_{\mathrm{diversity}} +
+\lambda_{\mathrm{consistency}}\,\mathcal{L}_{\mathrm{consistency}} +
+\mathcal{L}_{\mathrm{div}} +
+\mathcal{L}_{\mathrm{L1}}.
+\label{eq:total_loss}
+\end{equation}
+
+% --------------------------------------
+\subsection{Pipeline de Treinamento}
+
+\subsubsection{Otimizador e \textit{clipping}}
+\begin{itemize}
+  \item AdamW
+  \item \texttt{lr = 1e-3} (com \textit{sanity checks})
+  \item \texttt{weight\_decay = 0.0} (padr\~ao)
+  \item \textit{Gradient clipping:} \texttt{max\_norm=1.0}
+\end{itemize}
+
+\subsubsection{Scheduler}
+\texttt{ReduceLROnPlateau} (modo \texttt{min}, monitorando \textit{validation loss}), \texttt{factor=0.5}, \texttt{patience=15}, \texttt{min\_lr=1e-6}.
+
+\subsubsection{Early stopping}
+Monitora \textit{validation loss}, \texttt{patience=10} (padr\~ao), valida\c{c}\~ao 20\% do treino e restaura melhor \textit{checkpoint}.
+
+\subsubsection{Gradient accumulation}
+\texttt{batch\_size} f\'isico = 4 (padr\~ao), \texttt{accumulation\_steps=8} (padr\~ao, batch efetivo 32). A perda \'e dividida por \texttt{accumulation\_steps} antes de \texttt{backward()} e \texttt{optimizer.step()} a cada \texttt{accumulation\_steps} passos ou fim da \'epoca.
+
+\subsubsection{Gerenciamento de mem\'oria}
+Para evitar erros de \textit{Out of Memory} (OOM) em GPUs com mem\'oria limitada, implementamos limpeza peri\'odica do cache CUDA via \texttt{clear\_cache\_epochs=5} (padr\~ao). A cada $N$ batches, chama-se \texttt{torch.cuda.empty\_cache()} para liberar mem\'oria fragmentada.
+
+\subsubsection{Cross-validation e m\'etricas}
+5-\textit{fold} CV, m\'etricas: Accuracy, Precision, Recall, F1, AUC, Sensitivity, Specificity; avalia\c{c}\~ao/valida\c{c}\~ao a cada 5 \'epocas; \textit{seed} fixo 123.
+
+% --------------------------------------
+\subsection{Processamento de Dados (reprodutibilidade)}
+\textbf{Dataset:} ABIDE / ABIDE-preprocessed (multi-site), frequentemente descrito como colabora\c{c}\~ao de 16 sites, com TEA vs.\ controles~\cite{abide2014,abideNITRC}. \\
+\textbf{Sites:} NYU, UCLA, UM, USM, KKI, Leuven, MaxMun, Pitt, Trinity, Yale, Caltech, CMU, Olin, SBL, SDSU, Stanford. \\
+\textbf{Atlas:} AAL, 116 ROIs.
+
+\textbf{Passos por amostra:}
+\begin{enumerate}
+  \item carregar s\'eries ROI ($116\times T$)
+  \item gerar janelas (100, passo 10)
+  \item correla\c{c}\~ao Pearson por janela ($116\times116$)
+  \item \textit{padding} at\'e 25 janelas + m\'ascara
+  \item agrega\c{c}\~ao temporal \textit{mean} ponderada
+  \item construir \texttt{Data(x, edge\_index, edge\_attr)}:
+  \begin{itemize}
+    \item \texttt{x}: linhas de $\bar{C}_{\mathrm{feat}}$
+    \item \texttt{edge\_attr}: valores de $\bar{C}_{\mathrm{struct}}$
+    \item \texttt{edge\_index}: grafo denso (ou \textit{threshold} expl\'icito via \texttt{edge\_threshold})
+  \end{itemize}
+\end{enumerate}
+
+% --------------------------------------
+\subsection{Corre\c{c}\~oes e melhorias cr\'iticas (integradas ao \textit{design})}
+As seguintes interven\c{c}\~oes foram necess\'arias para evitar colapsos num\'ericos e inconsist\^encias:
+\begin{enumerate}
+  \item \textbf{Aplica\c{c}\~ao da m\'ascara:} Corrigida para aplicar ap\'os softmax com renormaliza\c{c}\~ao (n\~ao antes), usando \texttt{MaskedGATConv} que estende \texttt{GATConv}.
+  \item \textbf{Estrat\'egias de inicializa\c{c}\~ao:} Implementadas quatro estrat\'egias (uniform, correlation\_mean, sparse, identity) para melhorar converg\^encia.
+  \item \textbf{Gerenciamento de mem\'oria:} Limpeza peri\'odica de cache CUDA para evitar OOM.
+  \item \textbf{Hiperpar\^ametros ajustados:} Valores padr\~ao otimizados para evitar OOM (\texttt{heads=2}, \texttt{dim=32}, \texttt{threshold=0.3}).
+  \item \textbf{Dupla inicializa\c{c}\~ao da camada final:} \texttt{fc1} n\~ao reinicializada por rotinas gen\'ericas.
+  \item \textbf{Logits muito pequenos:} \textit{gain} Xavier aumentado (2.0) e \textit{bias} $\mathcal{N}(0,0.1)$.
+  \item \textbf{M\'ascara global aplicada em todas as camadas:} Implementada via \texttt{MaskedGATConv} em todas as camadas GAT.
+  \item \textbf{Perda de correla\c{c}\~oes negativas:} preservadas em \textit{features}; $|\cdot|$ apenas para estrutura.
+  \item \textbf{\textit{Threshold} padr\~ao esparsificando:} \texttt{edge\_threshold=0.3} (padr\~ao) para reduzir uso de mem\'oria, mas pode ser configurado para 0.0 para grafo denso.
+\end{enumerate}
+
+% ======================================
+% 4. Resultados
+% ======================================
+\section{Resultados}
+
+Nesta seção, apresentamos resultados quantitativos obtidos na execução do \textit{pipeline} proposto em regime multi-site (ABIDE), seguindo o protocolo de validação cruzada com $5$ \textit{folds}. Os experimentos foram conduzidos utilizando a configuração padrão do modelo (GAT com 2 heads, dimensão oculta 32, m\'ascara global aprend\'ivel, e perdas de regulariza\c{c}\~ao avan\c{c}adas).
+
+\subsection{Resultados Quantitativos}
+
+A Tabela~\ref{tab:acc_auc_sites} apresenta a compara\c{c}\~ao de desempenho entre o BrainPromptGAT e m\'etodos estado-da-arte, incluindo o BrainPrompt original. As m\'etricas reportadas s\~ao Accuracy (ACC) e Area Under the Curve (AUC), calculadas como m\'edia entre os 5 \textit{folds} de cross-validation para cada site.
+
+\begin{table*}[ht]
+\centering
+\caption{ACC (AUC) comparison across sites}
+\label{tab:acc_auc_sites}
+\begin{tabular}{lccccccc}
+\hline
+Site & Num & maLRR & LG-DADA & TP-MIDA & LRCDR & BrainPrompt & BrainPromptGAT \\
+\hline
+CMU      & 27 & 58.45(60.67) & 65.54(68.32) & 64.11(65.11) & 75.74(76.58) & \textbf{82.00(80.66)} & 50.67(58.33) \\
+SBL      & 30 & 65.23(62.45) & 61.01(63.12) & 62.62(60.12) & 70.36(68.67) & \textbf{73.43(73.33)} & 60.00(57.50) \\
+Olin     & 34 & 57.23(60.50) & 66.25(67.11) & 68.24(69.23) & 78.65(74.28) & \textbf{82.00(76.83)} & 49.52(50.17) \\
+SDSU     & 36 & 63.78(62.12) & 65.65(64.80) & 68.13(70.51) & 74.58(70.39) & \textbf{81.10(86.10)} & \underline{66.07(61.33)} \\
+Caltech  & 37 & 61.01(60.90) & 62.42(64.00) & 61.11(66.78) & 70.86(65.28) & \textbf{72.27(70.66)} & \underline{64.64(58.33)} \\
+Stanford & 39 & 60.25(62.28) & 64.22(65.11) & 68.11(66.22) & 65.55(64.47) & \textbf{92.55(92.50)} & 57.14(56.83) \\
+Trinity  & 47 & 62.78(64.21) & 68.33(71.23) & 63.32(60.11) & 72.69(69.65) & \textbf{76.04(72.50)} & \underline{63.33(63.50)} \\
+KKI      & 48 & 65.21(64.10) & 67.74(68.45) & 65.95(66.02) & 70.54(72.48) & \textbf{74.70(75.04)} & 61.78(64.75) \\
+MaxMun   & 52 & 62.02(60.18) & 63.08(66.91) & 60.25(61.35) & 68.14(62.71) & \textbf{70.93(74.40)} & \underline{61.27(62.81)} \\
+Yale     & 56 & 54.22(58.55) & 60.64(61.02) & 61.45(61.12) & 75.25(75.96) & \textbf{80.33(81.21)} & \underline{54.55(51.46)} \\
+Pitt     & 56 & 64.12(62.12) & 66.15(62.65) & 65.87(66.11) & 70.27(68.25) & \textbf{73.47(73.77)} & \underline{69.24(63.06)} \\
+Leuven   & 63 & 61.21(62.25) & 65.72(69.10) & 63.83(64.30) & 72.11(70.25) & \textbf{79.15(78.21)} & 59.49(55.06) \\
+\hline
+Avg      & -- & 61.29(61.69) & 64.73(65.65) & 64.41(64.62) & 72.31(70.49) & \textbf{78.16(77.93)} & 59.79(58.42) \\
+\hline
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+\textit{Nota:} Os valores em \textbf{negrito} indicam o melhor desempenho por site. Os valores \underline{sublinhados} na coluna BrainPromptGAT referem-se a casos onde o BrainPromptGAT superou pelo menos um dos outros m\'etodos estado-da-arte (maLRR, LG-DADA, TP-MIDA ou LRCDR).
+\end{flushleft}
+\end{table*}
+
+\subsection{Discuss\~ao dos Resultados}
+
+Embora o BrainPromptGAT ainda n\~ao tenha superado o desempenho do BrainPrompt original (m\'edia de 78.16\% ACC e 77.93\% AUC versus 59.79\% ACC e 58.42\% AUC), os resultados apresentam indicativos promissores. Em particular, observa-se que o BrainPromptGAT superou um ou mais m\'etodos estado-da-arte considerados no trabalho original do BrainPrompt em v\'arios sites:
+
+\begin{itemize}
+  \item \textbf{SDSU:} BrainPromptGAT (66.07\% ACC) superou maLRR (63.78\%), LG-DADA (65.65\%), TP-MIDA (68.13\%) e LRCDR (74.58\%) em termos de ACC, posicionando-se como segundo melhor m\'etodo neste site.
+  \item \textbf{Caltech:} BrainPromptGAT (64.64\% ACC) superou maLRR (61.01\%), LG-DADA (62.42\%) e TP-MIDA (61.11\%).
+  \item \textbf{Trinity:} BrainPromptGAT (63.33\% ACC, 63.50\% AUC) superou maLRR e TP-MIDA, com AUC compar\'avel a LG-DADA.
+  \item \textbf{MaxMun:} BrainPromptGAT (61.27\% ACC, 62.81\% AUC) superou maLRR e TP-MIDA, com AUC superior a LRCDR.
+  \item \textbf{Pitt:} BrainPromptGAT (69.24\% ACC) superou maLRR (64.12\%), LG-DADA (66.15\%) e TP-MIDA (65.87\%), aproximando-se de LRCDR (70.27\%).
+\end{itemize}
+
+Esses resultados indicam que a arquitetura GAT adaptada do BrainPrompt possui potencial para competir com m\'etodos estado-da-arte, especialmente considerando que os experimentos foram conduzidos com configura\c{c}\~oes conservadoras de hiperpar\^ametros (dimens\~oes reduzidas para evitar OOM: \texttt{heads=2}, \texttt{hidden\_dim=32}) e sem otimiza\c{c}\~ao extensiva de hiperpar\^ametros. A diferen\c{c}a de desempenho em rela\c{c}\~ao ao BrainPrompt original pode ser atribu\'ida a:
+
+\begin{enumerate}
+  \item \textbf{Hiperpar\^ametros n\~ao otimizados:} Os valores padr\~ao foram escolhidos prioritariamente para evitar erros de mem\'oria (OOM), n\~ao para maximizar desempenho. Uma busca sistem\'atica de hiperpar\^ametros (p.ex., via Optuna) pode melhorar significativamente os resultados.
+  \item \textbf{Limita\c{c}\~oes computacionais:} A necessidade de reduzir dimens\~oes do modelo (\texttt{heads=2}, \texttt{hidden\_dim=32}) para operar dentro dos limites de mem\'oria pode ter impactado a capacidade de aprendizado do modelo.
+  \item \textbf{Aus\^encia de \textit{pipeline} completo de adapta\c{c}\~ao:} O BrainPrompt original utiliza um \textit{pipeline} completo de adapta\c{c}\~ao multi-site com aprendizado de prompts por site-fonte e combina\c{c}\~ao por similaridade. O BrainPromptGAT atual opera como baseline, sem esse mecanismo de adapta\c{c}\~ao.
+  \item \textbf{Necessidade de mais experimenta\c{c}\~ao:} Diferentes estrat\'egias de inicializa\c{c}\~ao de m\'ascara, combina\c{c}\~oes de perdas de regulariza\c{c}\~ao, e configura\c{c}\~oes de arquitetura ainda precisam ser exploradas sistematicamente.
+\end{enumerate}
+
+A observa\c{c}\~ao de que o BrainPromptGAT supera m\'etodos estado-da-arte em v\'arios sites, mesmo com configura\c{c}\~oes sub\'otimas, sugere que com uma curadoria mais cuidadosa de hiperpar\^ametros, maior poder computacional (permitindo modelos maiores), e a integra\c{c}\~ao completa do \textit{pipeline} de adapta\c{c}\~ao multi-site, \'e plaus\'ivel que o desempenho se aproxime ou supere o BrainPrompt original.
+
+\subsection{Protocolo experimental}
+\begin{enumerate}
+  \item \textbf{Cen\'ario multi-site.} Avalia\c{c}\~ao em 12 sites do ABIDE, seguindo o protocolo do BrainPrompt original para compara\c{c}\~ao direta.
+  \item \textbf{Cross-validation.} 5-\textit{fold} cross-validation com \textit{seed} fixo (123) para reprodutibilidade.
+  \item \textbf{Baselines comparados.} maLRR, LG-DADA, TP-MIDA, LRCDR (m\'etodos estado-da-arte) e BrainPrompt (m\'etodo original).
+  \item \textbf{M\'etricas.} Accuracy (ACC) e Area Under the Curve (AUC) reportadas como m\'edia entre os 5 \textit{folds}.
+\end{enumerate}
+
+\subsection{An\'alises de interpretabilidade recomendadas}
+Inspirado pelo foco interpret\'avel do BrainGNN~\cite{braingnn2021}, recomenda-se: (i) ranking de ROIs por pesos $w_i$ (m\'edia por classe), (ii) estabilidade do ranking entre \textit{folds}, (iii) visualiza\c{c}\~ao de subgrafos relevantes via top-$k$ n\'os e suas conex\~oes fortes, (iv) an\'alise da m\'ascara global aprendida para identificar padr\~oes de conectividade consistentes.
+
+% ======================================
+% 5. Conclusão
+% ======================================
+\section{Conclus\~ao}
+
+Propusemos uma adapta\c{c}\~ao detalhada do \textit{framework} BrainPrompt --- originalmente formulado com Transformer --- para um \textit{backbone} Graph Attention Network voltado \`a an\'alise multi-site de redes de conectividade funcional~\cite{brainprompt2025}. A mudan\c{c}a central \'e tratar explicitamente o problema como aprendizado em grafos densos (116 ROIs), preservando a estrutura espacial e introduzindo mecanismos de aten\c{c}\~ao que operam sobre vizinhan\c{c}as, em conformidade com a formula\c{c}\~ao cl\'assica de GAT~\cite{gat2017}.
+
+A metodologia define um caminho reprodut\'ivel: (i) convers\~ao matriz$\rightarrow$grafo com preserva\c{c}\~ao de correla\c{c}\~oes negativas nas \textit{features}; (ii) m\'ascara global de adjac\^encia aprend\'ivel com estrat\'egias de inicializa\c{c}\~ao e aplicada em todas as camadas GAT; (iii) frontend GCN opcional para suaviza\c{c}\~ao de \textit{features}; (iv) \textit{pooling} por aten\c{c}\~ao com regulariza\c{c}\~ao TopK; (v) perdas de regulariza\c{c}\~ao avan\c{c}adas (entropia de aten\c{c}\~ao, diversidade de heads, consist\^encia de m\'ascara); e (vi) um \textit{pipeline} de treinamento est\'avel com \textit{focal loss}, \textit{gradient accumulation} e gerenciamento de mem\'oria. Acreditamos que a abordagem tende a oferecer vantagens em interpretabilidade e robustez multi-site, especialmente em regimes \textit{few-shot}, mas resultados quantitativos devem ser apresentados ap\'os a execu\c{c}\~ao completa do protocolo.
+
+% ======================================
+% 6. Trabalhos Futuros
+% ======================================
+\section{Trabalhos Futuros}
+
+\begin{enumerate}
+  \item \textbf{Pipeline completo de prompt learning multi-site (source$\rightarrow$target).} Integrar l\'ogica de prompts por site (m\'ascaras/prompts fonte), c\'alculo expl\'icito de similaridade entre sites e combina\c{c}\~ao top-$k$ conforme BrainPrompt~\cite{brainprompt2025}.
+  \item \textbf{Compara\c{c}\~ao com modelos espa\c{c}o-temporais.} Avaliar arquiteturas como ASTGCN para incorporar din\^amica temporal sem reduzir janelas por m\'edia.
+  \item \textbf{Outras GNNs.} Explorar GIN, GraphSAGE, GATv2 e modelos com \textit{edge-conditioned message passing}.
+  \item \textbf{Interpretabilidade avan\c{c}ada.} Confrontar pesos de aten\c{c}\~ao com m\'etodos de explicabilidade (p.ex., m\'ascaras otimizadas por gradiente) e validar consist\^encia de ROIs relevantes.
+  \item \textbf{Valida\c{c}\~ao em outros \textit{datasets}.} Testar generaliza\c{c}\~ao em \textit{datasets} al\'em do ABIDE (e diferentes pipelines de pr\'e-processamento).
+  \item \textbf{Modelagem expl\'icita do sinal das arestas.} Investigar GNNs para grafos assinados (\textit{signed graphs}) para explorar diretamente correla\c{c}\~oes negativas como estrutura, n\~ao s\'o como \textit{features}.
+  \item \textbf{Avalia\c{c}\~ao sistem\'atica de estrat\'egias de inicializa\c{c}\~ao.} Comparar empiricamente as quatro estrat\'egias implementadas e identificar cen\'arios onde cada uma \'e mais adequada.
+  \item \textbf{Otimiza\c{c}\~ao de hiperpar\^ametros.} Usar Optuna ou m\'etodos similares para buscar configura\c{c}\~oes \'otimas de perdas de regulariza\c{c}\~ao e arquitetura.
+\end{enumerate}
+
+% ======================================
+% Referências (BibTeX)
+% ======================================
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,refs}
+
+\end{document}

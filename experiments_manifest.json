@@ -1,0 +1,1814 @@
+[
+    {
+        "id": "pretrain_Caltech_seed0",
+        "type": "pretrain",
+        "site": "Caltech",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Caltech --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Caltech_seed1",
+        "type": "pretrain",
+        "site": "Caltech",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Caltech --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Caltech_seed2",
+        "type": "pretrain",
+        "site": "Caltech",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Caltech --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_CMU_seed0",
+        "type": "pretrain",
+        "site": "CMU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site CMU --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_CMU_seed1",
+        "type": "pretrain",
+        "site": "CMU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site CMU --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_CMU_seed2",
+        "type": "pretrain",
+        "site": "CMU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site CMU --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_KKI_seed0",
+        "type": "pretrain",
+        "site": "KKI",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site KKI --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_KKI_seed1",
+        "type": "pretrain",
+        "site": "KKI",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site KKI --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_KKI_seed2",
+        "type": "pretrain",
+        "site": "KKI",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site KKI --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Leuven_seed0",
+        "type": "pretrain",
+        "site": "Leuven",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Leuven --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Leuven_seed1",
+        "type": "pretrain",
+        "site": "Leuven",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Leuven --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Leuven_seed2",
+        "type": "pretrain",
+        "site": "Leuven",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Leuven --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_MaxMun_seed0",
+        "type": "pretrain",
+        "site": "MaxMun",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site MaxMun --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_MaxMun_seed1",
+        "type": "pretrain",
+        "site": "MaxMun",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site MaxMun --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_MaxMun_seed2",
+        "type": "pretrain",
+        "site": "MaxMun",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site MaxMun --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_NYU_seed0",
+        "type": "pretrain",
+        "site": "NYU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_NYU_seed1",
+        "type": "pretrain",
+        "site": "NYU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_NYU_seed2",
+        "type": "pretrain",
+        "site": "NYU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Olin_seed0",
+        "type": "pretrain",
+        "site": "Olin",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Olin --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Olin_seed1",
+        "type": "pretrain",
+        "site": "Olin",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Olin --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Olin_seed2",
+        "type": "pretrain",
+        "site": "Olin",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Olin --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Pitt_seed0",
+        "type": "pretrain",
+        "site": "Pitt",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Pitt --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Pitt_seed1",
+        "type": "pretrain",
+        "site": "Pitt",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Pitt --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Pitt_seed2",
+        "type": "pretrain",
+        "site": "Pitt",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Pitt --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_SBL_seed0",
+        "type": "pretrain",
+        "site": "SBL",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site SBL --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_SBL_seed1",
+        "type": "pretrain",
+        "site": "SBL",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site SBL --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_SBL_seed2",
+        "type": "pretrain",
+        "site": "SBL",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site SBL --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_SDSU_seed0",
+        "type": "pretrain",
+        "site": "SDSU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site SDSU --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_SDSU_seed1",
+        "type": "pretrain",
+        "site": "SDSU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site SDSU --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_SDSU_seed2",
+        "type": "pretrain",
+        "site": "SDSU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site SDSU --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Stanford_seed0",
+        "type": "pretrain",
+        "site": "Stanford",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Stanford --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Stanford_seed1",
+        "type": "pretrain",
+        "site": "Stanford",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Stanford --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Stanford_seed2",
+        "type": "pretrain",
+        "site": "Stanford",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Stanford --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Trinity_seed0",
+        "type": "pretrain",
+        "site": "Trinity",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Trinity --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Trinity_seed1",
+        "type": "pretrain",
+        "site": "Trinity",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Trinity --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Trinity_seed2",
+        "type": "pretrain",
+        "site": "Trinity",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Trinity --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_UCLA_seed0",
+        "type": "pretrain",
+        "site": "UCLA",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_UCLA_seed1",
+        "type": "pretrain",
+        "site": "UCLA",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_UCLA_seed2",
+        "type": "pretrain",
+        "site": "UCLA",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_UM_seed0",
+        "type": "pretrain",
+        "site": "UM",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_UM_seed1",
+        "type": "pretrain",
+        "site": "UM",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_UM_seed2",
+        "type": "pretrain",
+        "site": "UM",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_USM_seed0",
+        "type": "pretrain",
+        "site": "USM",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_USM_seed1",
+        "type": "pretrain",
+        "site": "USM",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_USM_seed2",
+        "type": "pretrain",
+        "site": "USM",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Yale_seed0",
+        "type": "pretrain",
+        "site": "Yale",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Yale --mode pretrain --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Yale_seed1",
+        "type": "pretrain",
+        "site": "Yale",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Yale --mode pretrain --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "pretrain_Yale_seed2",
+        "type": "pretrain",
+        "site": "Yale",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Yale --mode pretrain --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "proto_Caltech_seed0",
+        "type": "prototype",
+        "site": "Caltech",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Caltech --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Caltech_seed1",
+        "type": "prototype",
+        "site": "Caltech",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Caltech --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Caltech_seed2",
+        "type": "prototype",
+        "site": "Caltech",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Caltech --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_CMU_seed0",
+        "type": "prototype",
+        "site": "CMU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site CMU --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_CMU_seed1",
+        "type": "prototype",
+        "site": "CMU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site CMU --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_CMU_seed2",
+        "type": "prototype",
+        "site": "CMU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site CMU --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_KKI_seed0",
+        "type": "prototype",
+        "site": "KKI",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site KKI --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_KKI_seed1",
+        "type": "prototype",
+        "site": "KKI",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site KKI --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_KKI_seed2",
+        "type": "prototype",
+        "site": "KKI",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site KKI --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_Leuven_seed0",
+        "type": "prototype",
+        "site": "Leuven",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Leuven --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Leuven_seed1",
+        "type": "prototype",
+        "site": "Leuven",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Leuven --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Leuven_seed2",
+        "type": "prototype",
+        "site": "Leuven",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Leuven --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_MaxMun_seed0",
+        "type": "prototype",
+        "site": "MaxMun",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site MaxMun --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_MaxMun_seed1",
+        "type": "prototype",
+        "site": "MaxMun",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site MaxMun --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_MaxMun_seed2",
+        "type": "prototype",
+        "site": "MaxMun",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site MaxMun --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_NYU_seed0",
+        "type": "prototype",
+        "site": "NYU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_NYU_seed1",
+        "type": "prototype",
+        "site": "NYU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_NYU_seed2",
+        "type": "prototype",
+        "site": "NYU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_Olin_seed0",
+        "type": "prototype",
+        "site": "Olin",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Olin --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Olin_seed1",
+        "type": "prototype",
+        "site": "Olin",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Olin --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Olin_seed2",
+        "type": "prototype",
+        "site": "Olin",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Olin --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_Pitt_seed0",
+        "type": "prototype",
+        "site": "Pitt",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Pitt --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Pitt_seed1",
+        "type": "prototype",
+        "site": "Pitt",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Pitt --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Pitt_seed2",
+        "type": "prototype",
+        "site": "Pitt",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Pitt --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_SBL_seed0",
+        "type": "prototype",
+        "site": "SBL",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site SBL --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_SBL_seed1",
+        "type": "prototype",
+        "site": "SBL",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site SBL --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_SBL_seed2",
+        "type": "prototype",
+        "site": "SBL",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site SBL --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_SDSU_seed0",
+        "type": "prototype",
+        "site": "SDSU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site SDSU --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_SDSU_seed1",
+        "type": "prototype",
+        "site": "SDSU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site SDSU --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_SDSU_seed2",
+        "type": "prototype",
+        "site": "SDSU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site SDSU --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_Stanford_seed0",
+        "type": "prototype",
+        "site": "Stanford",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Stanford --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Stanford_seed1",
+        "type": "prototype",
+        "site": "Stanford",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Stanford --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Stanford_seed2",
+        "type": "prototype",
+        "site": "Stanford",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Stanford --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_Trinity_seed0",
+        "type": "prototype",
+        "site": "Trinity",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Trinity --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Trinity_seed1",
+        "type": "prototype",
+        "site": "Trinity",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Trinity --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Trinity_seed2",
+        "type": "prototype",
+        "site": "Trinity",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Trinity --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_UCLA_seed0",
+        "type": "prototype",
+        "site": "UCLA",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_UCLA_seed1",
+        "type": "prototype",
+        "site": "UCLA",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_UCLA_seed2",
+        "type": "prototype",
+        "site": "UCLA",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_UM_seed0",
+        "type": "prototype",
+        "site": "UM",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_UM_seed1",
+        "type": "prototype",
+        "site": "UM",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_UM_seed2",
+        "type": "prototype",
+        "site": "UM",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_USM_seed0",
+        "type": "prototype",
+        "site": "USM",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_USM_seed1",
+        "type": "prototype",
+        "site": "USM",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_USM_seed2",
+        "type": "prototype",
+        "site": "USM",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "proto_Yale_seed0",
+        "type": "prototype",
+        "site": "Yale",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site Yale --mode compute_prototypes --seed 0 --gpu 0"
+    },
+    {
+        "id": "proto_Yale_seed1",
+        "type": "prototype",
+        "site": "Yale",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site Yale --mode compute_prototypes --seed 1 --gpu 0"
+    },
+    {
+        "id": "proto_Yale_seed2",
+        "type": "prototype",
+        "site": "Yale",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site Yale --mode compute_prototypes --seed 2 --gpu 0"
+    },
+    {
+        "id": "adapt_NYU_mean_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_weighted_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_median_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_trimmed_mean_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_cosine_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_mahalanobis_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_cosine_temp2_distill_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_top3_sim_cosine_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_dom_concat_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_NYU_dom_film_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_NYU_dom_prompt_mix_seed0",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 0,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_NYU_mean_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_weighted_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_median_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_trimmed_mean_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_cosine_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_mahalanobis_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_cosine_temp2_distill_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_top3_sim_cosine_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_dom_concat_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_NYU_dom_film_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_NYU_dom_prompt_mix_seed1",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 1,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_NYU_mean_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_weighted_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_median_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_trimmed_mean_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_cosine_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_mahalanobis_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_sim_cosine_temp2_distill_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_top3_sim_cosine_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_NYU_dom_concat_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_NYU_dom_film_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_NYU_dom_prompt_mix_seed2",
+        "type": "adapt",
+        "site": "NYU",
+        "seed": 2,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_UM_mean_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_weighted_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_median_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_trimmed_mean_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_cosine_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_mahalanobis_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_cosine_temp2_distill_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_top3_sim_cosine_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_dom_concat_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_UM_dom_film_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_UM_dom_prompt_mix_seed0",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 0,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_UM_mean_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_weighted_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_median_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_trimmed_mean_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_cosine_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_mahalanobis_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_cosine_temp2_distill_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_top3_sim_cosine_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_dom_concat_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_UM_dom_film_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_UM_dom_prompt_mix_seed1",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 1,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_UM_mean_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_weighted_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_median_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_trimmed_mean_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_cosine_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_mahalanobis_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_sim_cosine_temp2_distill_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_top3_sim_cosine_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UM_dom_concat_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_UM_dom_film_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_UM_dom_prompt_mix_seed2",
+        "type": "adapt",
+        "site": "UM",
+        "seed": 2,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site UM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_USM_mean_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_weighted_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_median_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_trimmed_mean_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_cosine_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_mahalanobis_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_cosine_temp2_distill_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_top3_sim_cosine_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_dom_concat_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_USM_dom_film_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_USM_dom_prompt_mix_seed0",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 0,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_USM_mean_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_weighted_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_median_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_trimmed_mean_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_cosine_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_mahalanobis_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_cosine_temp2_distill_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_top3_sim_cosine_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_dom_concat_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_USM_dom_film_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_USM_dom_prompt_mix_seed1",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 1,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_USM_mean_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_weighted_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_median_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_trimmed_mean_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_cosine_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_mahalanobis_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_sim_cosine_temp2_distill_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_top3_sim_cosine_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_USM_dom_concat_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_USM_dom_film_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_USM_dom_prompt_mix_seed2",
+        "type": "adapt",
+        "site": "USM",
+        "seed": 2,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site USM --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UCLA,UM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_UCLA_mean_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_weighted_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_median_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_trimmed_mean_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_cosine_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_mahalanobis_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_cosine_temp2_distill_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_top3_sim_cosine_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_dom_concat_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_UCLA_dom_film_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_UCLA_dom_prompt_mix_seed0",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 0,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 0 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_UCLA_mean_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_weighted_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_median_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_trimmed_mean_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_cosine_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_mahalanobis_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_cosine_temp2_distill_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_top3_sim_cosine_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_dom_concat_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_UCLA_dom_film_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_UCLA_dom_prompt_mix_seed1",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 1,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 1 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "adapt_UCLA_mean_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_weighted_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "weighted_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_median_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "median_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy median --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_trimmed_mean_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "trimmed_mean_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy trimmed_mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_cosine_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "sim_cosine_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_mahalanobis_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "sim_mahalanobis_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric mahalanobis --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_sim_cosine_temp2_distill_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "sim_cosine_temp2_distill",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 2.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_top3_sim_cosine_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "top3_sim_cosine",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy sim_weighted --distill_top_k 3 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "adapt_UCLA_dom_concat_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "dom_concat",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type concat"
+    },
+    {
+        "id": "adapt_UCLA_dom_film_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "dom_film",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type film"
+    },
+    {
+        "id": "adapt_UCLA_dom_prompt_mix_seed2",
+        "type": "adapt",
+        "site": "UCLA",
+        "seed": 2,
+        "strategy": "dom_prompt_mix",
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode adapt --source_sites Caltech,CMU,KKI,Leuven,MaxMun,NYU,Olin,Pitt,SBL,SDSU,Stanford,Trinity,UM,USM,Yale --distill_strategy mean --distill_top_k 0 --distill_sim_metric cosine --distill_sim_temp 1.0 --ablation_mask pre_softmax_mask --seed 2 --gpu 0 --save_model 1 --save_best_model --use_domain_embed True --domain_condition_type prompt --use_sample_prompt True --num_prompts 5"
+    },
+    {
+        "id": "baseline_NYU_seed0",
+        "type": "baseline",
+        "site": "NYU",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode default --ablation_mask no_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_NYU_seed1",
+        "type": "baseline",
+        "site": "NYU",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode default --ablation_mask no_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_NYU_seed2",
+        "type": "baseline",
+        "site": "NYU",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site NYU --mode default --ablation_mask no_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_UM_seed0",
+        "type": "baseline",
+        "site": "UM",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode default --ablation_mask no_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_UM_seed1",
+        "type": "baseline",
+        "site": "UM",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode default --ablation_mask no_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_UM_seed2",
+        "type": "baseline",
+        "site": "UM",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site UM --mode default --ablation_mask no_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_USM_seed0",
+        "type": "baseline",
+        "site": "USM",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode default --ablation_mask no_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_USM_seed1",
+        "type": "baseline",
+        "site": "USM",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode default --ablation_mask no_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_USM_seed2",
+        "type": "baseline",
+        "site": "USM",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site USM --mode default --ablation_mask no_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_UCLA_seed0",
+        "type": "baseline",
+        "site": "UCLA",
+        "seed": 0,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode default --ablation_mask no_mask --seed 0 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_UCLA_seed1",
+        "type": "baseline",
+        "site": "UCLA",
+        "seed": 1,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode default --ablation_mask no_mask --seed 1 --gpu 0 --save_model 1 --save_best_model"
+    },
+    {
+        "id": "baseline_UCLA_seed2",
+        "type": "baseline",
+        "site": "UCLA",
+        "seed": 2,
+        "command": "python main.py --model gnn_baseline_model --site UCLA --mode default --ablation_mask no_mask --seed 2 --gpu 0 --save_model 1 --save_best_model"
+    }
+]

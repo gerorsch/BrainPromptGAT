@@ -1,0 +1,394 @@
+Running experiment mode: adapt
+Hyperparameters: Heads=2, Dim=32, Layers=2, LR=0.001
+[Distill] Aggregating masks from sources: ['Caltech', 'CMU', 'KKI', 'Leuven', 'MaxMun', 'NYU', 'Olin', 'Pitt', 'SBL', 'SDSU', 'Stanford', 'Trinity', 'UCLA', 'UM', 'Yale']
+[Distill] Loaded Caltech: Avg AUC=0.5000, Acc=0.5267 (from 5 folds)
+[Distill] Loaded CMU: Avg AUC=nan, Acc=0.7000 (from 5 folds)
+[Distill] Loaded KKI: Avg AUC=0.5000, Acc=0.6857 (from 5 folds)
+[Distill] Loaded Leuven: Avg AUC=0.5000, Acc=0.6600 (from 5 folds)
+[Distill] Loaded MaxMun: Avg AUC=0.5000, Acc=0.6250 (from 5 folds)
+[Distill] Loaded NYU: Avg AUC=0.5000, Acc=0.5214 (from 5 folds)
+[Distill] Loaded Olin: Avg AUC=0.5000, Acc=0.4400 (from 5 folds)
+[Distill] Loaded Pitt: Avg AUC=0.5000, Acc=0.6611 (from 5 folds)
+[Distill] Loaded SBL: Avg AUC=nan, Acc=0.8500 (from 5 folds)
+[Distill] Loaded SDSU: Avg AUC=nan, Acc=0.6800 (from 5 folds)
+[Distill] Loaded Stanford: Avg AUC=0.5000, Acc=0.5667 (from 5 folds)
+[Distill] Loaded Trinity: Avg AUC=0.5000, Acc=0.5429 (from 5 folds)
+[Distill] Loaded UCLA: Avg AUC=0.5000, Acc=0.5867 (from 5 folds)
+[Distill] Loaded UM: Avg AUC=0.5000, Acc=0.5455 (from 5 folds)
+[Distill] Loaded Yale: Avg AUC=0.5000, Acc=0.5917 (from 5 folds)
+[Distill] Warning: Found NaN values in source AUCs! Replacing with 0.5.
+[Distill] Consensus Strategy: Mean (equal weights)
+[Data] Site: USM | Data: /home/gerorsch/Documents/gerorsch/bcc/vc/BrainPrompt/data/correlation/USM/USM_15_site_X_matrix.npy
+[Adapt] Starting training on Target USM with Distilled Mask...
+X_train(56, 25, 116, 116)
+X_test(15, 25, 116, 116)
+Y_train(56,)
+Y_test(15,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Info] Global adjacency mask initialized from external source (Distillation).
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.7759, 1.4062]
+
+[EXPERIMENT CONTEXT] Site: USM | Fold: 1
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 1:
+  Train: Class 0=29 (64.4%), Class 1=16 (35.6%)
+  Test: Class 0=9 (60.0%), Class 1=6 (40.0%)
+  [WARNING] Significant class imbalance detected (>20% difference)
+train	epoch: 0	loss: 0.0832		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1639 (best: 0.1639), acc: 0.7273, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_1_epoch_0.pt
+train	epoch: 5	loss: 0.0796		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1639 (best: 0.1639), acc: 0.7273, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_1_epoch_5.pt
+train	epoch: 10	loss: 0.0761		acc: 0.6591	lr: 0.001000
+train	epoch: 15	loss: 0.0831		acc: 0.6364	lr: 0.001000
+train	epoch: 20	loss: 0.0761		acc: 0.6591	lr: 0.001000
+train	epoch: 25	loss: 0.0830		acc: 0.6591	lr: 0.001000
+train	epoch: 30	loss: 0.0760		acc: 0.6364	lr: 0.001000
+train	epoch: 35	loss: 0.0828		acc: 0.6591	lr: 0.001000
+train	epoch: 40	loss: 0.0793		acc: 0.6364	lr: 0.001000
+train	epoch: 45	loss: 0.0827		acc: 0.6364	lr: 0.001000
+train	epoch: 50	loss: 0.0826		acc: 0.6364	lr: 0.001000
+train	epoch: 55	loss: 0.0825		acc: 0.6364	lr: 0.001000
+  Early stopping at epoch 55 (patience=10)
+  Loaded best model from epoch 5 (val_loss: 0.1639, val_acc: 0.7273, val_auc: 0.5000)
+X_train(57, 25, 116, 116)
+X_test(14, 25, 116, 116)
+Y_train(57,)
+Y_test(14,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Info] Global adjacency mask initialized from external source (Distillation).
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.7931, 1.3529]
+
+[EXPERIMENT CONTEXT] Site: USM | Fold: 2
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 2:
+  Train: Class 0=29 (63.0%), Class 1=17 (37.0%)
+  Test: Class 0=10 (71.4%), Class 1=4 (28.6%)
+  [WARNING] Significant class imbalance detected (>20% difference)
+train	epoch: 0	loss: 0.0788		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1757 (best: 0.1757), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_0.pt
+train	epoch: 5	loss: 0.0788		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1752 (best: 0.1752), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_5.pt
+train	epoch: 10	loss: 0.0788		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1748 (best: 0.1748), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_10.pt
+train	epoch: 15	loss: 0.0841		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1745 (best: 0.1745), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_15.pt
+train	epoch: 20	loss: 0.0839		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1742 (best: 0.1742), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_20.pt
+train	epoch: 25	loss: 0.0788		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1739 (best: 0.1739), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_25.pt
+train	epoch: 30	loss: 0.0788		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1737 (best: 0.1737), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_30.pt
+train	epoch: 35	loss: 0.0742		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1735 (best: 0.1735), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_35.pt
+train	epoch: 40	loss: 0.0876		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1733 (best: 0.1733), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_40.pt
+train	epoch: 45	loss: 0.0787		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1732 (best: 0.1732), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_45.pt
+train	epoch: 50	loss: 0.0871		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1731 (best: 0.1731), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_50.pt
+train	epoch: 55	loss: 0.0786		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1730 (best: 0.1730), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_55.pt
+train	epoch: 60	loss: 0.0786		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1730 (best: 0.1730), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_60.pt
+train	epoch: 65	loss: 0.0825		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1729 (best: 0.1729), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_65.pt
+train	epoch: 70	loss: 0.0784		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1729 (best: 0.1729), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_70.pt
+train	epoch: 75	loss: 0.0785		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1728 (best: 0.1728), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_75.pt
+train	epoch: 80	loss: 0.0783		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1728 (best: 0.1728), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_80.pt
+train	epoch: 85	loss: 0.0855		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1728 (best: 0.1728), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_85.pt
+train	epoch: 90	loss: 0.0817		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_90.pt
+train	epoch: 95	loss: 0.0746		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_95.pt
+train	epoch: 100	loss: 0.0814		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_100.pt
+train	epoch: 105	loss: 0.0780		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_105.pt
+train	epoch: 110	loss: 0.0778		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_110.pt
+train	epoch: 115	loss: 0.0812		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_115.pt
+train	epoch: 120	loss: 0.0809		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_120.pt
+train	epoch: 125	loss: 0.0808		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_125.pt
+train	epoch: 130	loss: 0.0774		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_130.pt
+train	epoch: 135	loss: 0.0839		acc: 0.6364	lr: 0.001000
+  Validation loss improved: 0.1727 (best: 0.1727), acc: 0.6364, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_2_epoch_135.pt
+train	epoch: 140	loss: 0.0774		acc: 0.6364	lr: 0.001000
+train	epoch: 145	loss: 0.0772		acc: 0.6364	lr: 0.001000
+train	epoch: 150	loss: 0.0804		acc: 0.6364	lr: 0.001000
+train	epoch: 155	loss: 0.0770		acc: 0.6364	lr: 0.001000
+train	epoch: 160	loss: 0.0833		acc: 0.6591	lr: 0.001000
+train	epoch: 165	loss: 0.0832		acc: 0.6136	lr: 0.001000
+train	epoch: 170	loss: 0.0768		acc: 0.6136	lr: 0.001000
+train	epoch: 175	loss: 0.0765		acc: 0.6591	lr: 0.001000
+train	epoch: 180	loss: 0.0737		acc: 0.6136	lr: 0.001000
+  Learning rate reduced: 0.001000 -> 0.000500
+train	epoch: 185	loss: 0.0796		acc: 0.6364	lr: 0.000500
+  Early stopping at epoch 185 (patience=10)
+  Loaded best model from epoch 135 (val_loss: 0.1727, val_acc: 0.6364, val_auc: 0.5000)
+X_train(57, 25, 116, 116)
+X_test(14, 25, 116, 116)
+Y_train(57,)
+Y_test(14,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Info] Global adjacency mask initialized from external source (Distillation).
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.7419, 1.5333]
+
+[EXPERIMENT CONTEXT] Site: USM | Fold: 3
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 3:
+  Train: Class 0=31 (67.4%), Class 1=15 (32.6%)
+  Test: Class 0=9 (64.3%), Class 1=5 (35.7%)
+  [WARNING] Significant class imbalance detected (>20% difference)
+train	epoch: 0	loss: 0.0906		acc: 0.7045	lr: 0.001000
+  Validation loss improved: 0.1966 (best: 0.1966), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_0.pt
+train	epoch: 5	loss: 0.0850		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1963 (best: 0.1963), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_5.pt
+train	epoch: 10	loss: 0.0795		acc: 0.7045	lr: 0.001000
+  Validation loss improved: 0.1958 (best: 0.1958), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_10.pt
+train	epoch: 15	loss: 0.0848		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1953 (best: 0.1953), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_15.pt
+train	epoch: 20	loss: 0.0795		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1948 (best: 0.1948), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_20.pt
+train	epoch: 25	loss: 0.0744		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1944 (best: 0.1944), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_25.pt
+train	epoch: 30	loss: 0.0794		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1939 (best: 0.1939), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_30.pt
+train	epoch: 35	loss: 0.0842		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1935 (best: 0.1935), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_35.pt
+train	epoch: 40	loss: 0.0841		acc: 0.7045	lr: 0.001000
+  Validation loss improved: 0.1931 (best: 0.1931), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_40.pt
+train	epoch: 45	loss: 0.0840		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1929 (best: 0.1929), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_45.pt
+train	epoch: 50	loss: 0.0792		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1927 (best: 0.1927), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_50.pt
+train	epoch: 55	loss: 0.0791		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1925 (best: 0.1925), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_55.pt
+train	epoch: 60	loss: 0.0789		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1923 (best: 0.1923), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_60.pt
+train	epoch: 65	loss: 0.0744		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1921 (best: 0.1921), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_65.pt
+train	epoch: 70	loss: 0.0834		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1920 (best: 0.1920), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_70.pt
+train	epoch: 75	loss: 0.0832		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1917 (best: 0.1917), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_75.pt
+train	epoch: 80	loss: 0.0832		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1916 (best: 0.1916), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_80.pt
+train	epoch: 85	loss: 0.0831		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1915 (best: 0.1915), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_85.pt
+train	epoch: 90	loss: 0.0829		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1914 (best: 0.1914), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_90.pt
+train	epoch: 95	loss: 0.0828		acc: 0.6818	lr: 0.001000
+  Validation loss improved: 0.1913 (best: 0.1913), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_95.pt
+train	epoch: 100	loss: 0.0826		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1912 (best: 0.1912), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_100.pt
+train	epoch: 105	loss: 0.0781		acc: 0.7045	lr: 0.001000
+  Validation loss improved: 0.1911 (best: 0.1911), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_105.pt
+train	epoch: 110	loss: 0.0780		acc: 0.6818	lr: 0.001000
+train	epoch: 115	loss: 0.0780		acc: 0.6591	lr: 0.001000
+train	epoch: 120	loss: 0.0778		acc: 0.6591	lr: 0.001000
+train	epoch: 125	loss: 0.0822		acc: 0.6591	lr: 0.001000
+  Validation loss improved: 0.1910 (best: 0.1910), acc: 0.5455, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_125.pt
+train	epoch: 130	loss: 0.0777		acc: 0.3182	lr: 0.001000
+  Validation loss improved: 0.1909 (best: 0.1909), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_130.pt
+train	epoch: 135	loss: 0.0776		acc: 0.3182	lr: 0.001000
+  Validation loss improved: 0.1909 (best: 0.1909), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_135.pt
+train	epoch: 140	loss: 0.0774		acc: 0.3182	lr: 0.001000
+  Validation loss improved: 0.1909 (best: 0.1909), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_140.pt
+train	epoch: 145	loss: 0.0815		acc: 0.3409	lr: 0.001000
+train	epoch: 150	loss: 0.0730		acc: 0.3182	lr: 0.001000
+  Validation loss improved: 0.1908 (best: 0.1908), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_150.pt
+train	epoch: 155	loss: 0.0858		acc: 0.3409	lr: 0.001000
+  Validation loss improved: 0.1907 (best: 0.1907), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_155.pt
+train	epoch: 160	loss: 0.0813		acc: 0.3409	lr: 0.001000
+  Validation loss improved: 0.1907 (best: 0.1907), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_160.pt
+train	epoch: 165	loss: 0.0898		acc: 0.3409	lr: 0.001000
+train	epoch: 170	loss: 0.0853		acc: 0.3182	lr: 0.001000
+train	epoch: 175	loss: 0.0725		acc: 0.3182	lr: 0.001000
+  Validation loss improved: 0.1907 (best: 0.1907), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_3_epoch_175.pt
+train	epoch: 180	loss: 0.0811		acc: 0.3182	lr: 0.001000
+train	epoch: 185	loss: 0.0767		acc: 0.3409	lr: 0.001000
+train	epoch: 190	loss: 0.0765		acc: 0.3409	lr: 0.001000
+train	epoch: 195	loss: 0.0765		acc: 0.3409	lr: 0.001000
+X_train(57, 25, 116, 116)
+X_test(14, 25, 116, 116)
+Y_train(57,)
+Y_test(14,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Info] Global adjacency mask initialized from external source (Distillation).
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.8214, 1.2778]
+
+[EXPERIMENT CONTEXT] Site: USM | Fold: 4
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 4:
+  Train: Class 0=28 (60.9%), Class 1=18 (39.1%)
+  Test: Class 0=9 (64.3%), Class 1=5 (35.7%)
+  [WARNING] Significant class imbalance detected (>20% difference)
+train	epoch: 0	loss: 0.0800		acc: 0.4091	lr: 0.001000
+  Validation loss improved: 0.1594 (best: 0.1594), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_0.pt
+train	epoch: 5	loss: 0.0820		acc: 0.3864	lr: 0.001000
+train	epoch: 10	loss: 0.0820		acc: 0.4091	lr: 0.001000
+train	epoch: 15	loss: 0.0799		acc: 0.3864	lr: 0.001000
+train	epoch: 20	loss: 0.0819		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1591 (best: 0.1591), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_20.pt
+train	epoch: 25	loss: 0.0819		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1587 (best: 0.1587), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_25.pt
+train	epoch: 30	loss: 0.0819		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1585 (best: 0.1585), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_30.pt
+train	epoch: 35	loss: 0.0796		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1583 (best: 0.1583), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_35.pt
+train	epoch: 40	loss: 0.0818		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1579 (best: 0.1579), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_40.pt
+train	epoch: 45	loss: 0.0817		acc: 0.4091	lr: 0.001000
+  Validation loss improved: 0.1577 (best: 0.1577), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_45.pt
+train	epoch: 50	loss: 0.0793		acc: 0.4091	lr: 0.001000
+train	epoch: 55	loss: 0.0816		acc: 0.4091	lr: 0.001000
+  Validation loss improved: 0.1577 (best: 0.1577), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_55.pt
+train	epoch: 60	loss: 0.0792		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1573 (best: 0.1573), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_60.pt
+train	epoch: 65	loss: 0.0814		acc: 0.3864	lr: 0.001000
+  Validation loss improved: 0.1570 (best: 0.1570), acc: 0.1818, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_65.pt
+train	epoch: 70	loss: 0.0789		acc: 0.6136	lr: 0.001000
+  Validation loss improved: 0.1567 (best: 0.1567), acc: 0.8182, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_70.pt
+train	epoch: 75	loss: 0.0813		acc: 0.5909	lr: 0.001000
+  Validation loss improved: 0.1565 (best: 0.1565), acc: 0.8182, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_4_epoch_75.pt
+train	epoch: 80	loss: 0.0787		acc: 0.6136	lr: 0.001000
+train	epoch: 85	loss: 0.0810		acc: 0.3864	lr: 0.001000
+train	epoch: 90	loss: 0.0810		acc: 0.3864	lr: 0.001000
+train	epoch: 95	loss: 0.0759		acc: 0.3636	lr: 0.001000
+train	epoch: 100	loss: 0.0758		acc: 0.3864	lr: 0.001000
+train	epoch: 105	loss: 0.0782		acc: 0.4091	lr: 0.001000
+train	epoch: 110	loss: 0.0757		acc: 0.3864	lr: 0.001000
+train	epoch: 115	loss: 0.0756		acc: 0.3864	lr: 0.001000
+train	epoch: 120	loss: 0.0826		acc: 0.3636	lr: 0.001000
+train	epoch: 125	loss: 0.0826		acc: 0.4091	lr: 0.001000
+  Early stopping at epoch 125 (patience=10)
+  Loaded best model from epoch 75 (val_loss: 0.1565, val_acc: 0.8182, val_auc: 0.5000)
+X_train(57, 25, 116, 116)
+X_test(14, 25, 116, 116)
+Y_train(57,)
+Y_test(14,)
+[Ablation] Pooling: attention (Global Attention Pooling)
+[Ablation] Mask: pre_softmax_mask (Pre-Softmax Gating, Option A: Additive Logit Bias, init=uniform)
+[Info] Global adjacency mask initialized from external source (Distillation).
+[Weight Decay] Using value: 0.0
+  Using Focal Loss (gamma=1.0) with alpha: [0.7419, 1.5333]
+
+[EXPERIMENT CONTEXT] Site: USM | Fold: 5
+  Atlas: AAL116 (Fixed) | Pipeline: CPAC (Fixed)
+  Preprocessing: Band-pass + GSR (Fixed)
+[CLASS BALANCE] Fold 5:
+  Train: Class 0=31 (67.4%), Class 1=15 (32.6%)
+  Test: Class 0=9 (64.3%), Class 1=5 (35.7%)
+  [WARNING] Significant class imbalance detected (>20% difference)
+train	epoch: 0	loss: 0.0838		acc: 0.3409	lr: 0.001000
+  Validation loss improved: 0.1824 (best: 0.1824), acc: 0.4545, auc: 0.5000
+  [Checkpoint] Saved best model to ./gnn_baseline_model/USM/15_site/best_fold_5_epoch_0.pt
+train	epoch: 5	loss: 0.0840		acc: 0.3409	lr: 0.001000
+train	epoch: 10	loss: 0.0810		acc: 0.3409	lr: 0.001000
+train	epoch: 15	loss: 0.0826		acc: 0.3409	lr: 0.001000
+train	epoch: 20	loss: 0.0807		acc: 0.3182	lr: 0.001000
+train	epoch: 25	loss: 0.0805		acc: 0.3182	lr: 0.001000
+train	epoch: 30	loss: 0.0804		acc: 0.3182	lr: 0.001000
+train	epoch: 35	loss: 0.0778		acc: 0.3409	lr: 0.001000
+train	epoch: 40	loss: 0.0853		acc: 0.3409	lr: 0.001000
+train	epoch: 45	loss: 0.0799		acc: 0.3182	lr: 0.001000
+train	epoch: 50	loss: 0.0798		acc: 0.3409	lr: 0.001000
+  Early stopping at epoch 50 (patience=10)
+  Loaded best model from epoch 0 (val_loss: 0.1824, val_acc: 0.4545, val_auc: 0.5000)
+[DEBUG] Reached limit of 5 folds. Stopping.
+0-0.001-4-0.0-0.0000-0.0000-0.0000-0.0000-0.0000
+
+Results saved to ./result/USM/1/gnn_baseline_model-USM_site_result-0-0.001-4-0.0-2026-01-11 02-21-47.csv
+[Adapt] Completed for USM. Acc: 0

@@ -1,0 +1,9 @@
+{
+    "lr": 0.006555566607426338,
+    "weight_decay": 0.0070421432026361915,
+    "dropout": 0.36268258235541084,
+    "gat_heads": 1,
+    "gat_hidden_dim": 64,
+    "gat_num_layers": 2,
+    "gcn_num_layers": 1
+}

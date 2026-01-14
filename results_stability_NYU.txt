@@ -1,0 +1,4 @@
+Site: NYU
+Metrics: correlation, jaccard_0.1
+Correlation: -0.006465 +/- 0.009716
+Jaccard: 0.055138 +/- 0.003039
